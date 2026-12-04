@@ -74,11 +74,11 @@ Format : risque · composants · scénario défensif · correction · test.
 ## 4. Constats ouverts (non corrigés)
 | ID | Gravité | Constat | Action proposée |
 |---|---|---|---|
-| O-01 | Moyenne | 2FA **non obligatoire** pour les rôles sensibles (exigée par l'architecture) | Politique par rôle : refuser les permissions sensibles tant que `totp_enabled` est faux ; test matriciel |
-| O-02 | Moyenne | Immutabilité de l'audit uniquement **applicative** : l'utilisateur SQL a tous les droits | Deux utilisateurs MySQL : migrations (DDL) et application (sans `UPDATE/DELETE` sur `audit_log`) ; test qui tente le `UPDATE` |
+| O-01 | **Corrigé** | 2FA exigée pour les permissions sensibles (`ENFORCE_2FA_FOR_SENSITIVE`, forcé en production) ; bannière côté interface | Testé (`test_phase1_completion.py`) |
+| O-02 | **Corrigé** | Immuabilité de l'audit et de la paie par **triggers MySQL** (refus même pour l'utilisateur SQL applicatif). Reste : séparer l'utilisateur de migrations (DDL) de l'utilisateur applicatif | Testé sur MySQL + vérifié en réel avec l'utilisateur `sirh` |
 | O-03 | Moyenne | Clé Fernet **unique et globale**, sans rotation | Décision §13 de `architecture.md` ; `MultiFernet` + champ de version de clé |
 | O-04 | Moyenne | Frontend prod : `next-intl` (<4.9.1, redirection ouverte ; non exploitable ici : routage next-intl non utilisé) et `zod` <4.6.6 (mémoire, saisie locale). Dev : `vitest`/`tinypool` **critique** (jamais livré ; `vitest@5` non installable aujourd'hui) | Migrer next-intl 4 et zod 4 (changements majeurs) ; ne pas exécuter vitest sur du code non fiable ; CI bloque dès « high » en prod |
-| O-05 | Moyenne | Pas de changement de mot de passe connecté, pas de liste/révocation des sessions, pas de contrôle de mots de passe compromis | À ajouter avec l'espace « sécurité du compte » |
+| O-05 | **Corrigé en partie** | Changement de mot de passe connecté et liste/révocation des sessions : faits (testés). Reste : contrôle des mots de passe compromis | Testé |
 | O-06 | Basse | `activate_account` active **toutes** les invitations en attente de l'utilisateur, pas seulement celle du jeton | Lier le jeton à un accès précis |
 | O-07 | Basse | `issue_token` invalide les invitations en attente d'un utilisateur, y compris celles d'une autre entreprise (déni ciblé) | Jeton par accès (même correctif que O-06) |
 | O-08 | Basse | Verrouillage par compte = déni de service ciblé possible | Verrouillage progressif + signal par IP ; alerte |
@@ -102,7 +102,7 @@ Format : risque · composants · scénario défensif · correction · test.
 | 9 | CORS | Aucun en-tête CORS (même domaine, ADR D4), y compris en pré-vol | Testé, vérifié en réel |
 | 10 | Upload de fichiers | **Non implémenté.** Exigences avant toute mise en œuvre : liste blanche de types vérifiée par contenu (pas par extension), taille limitée (Nginx : location dédiée), nom aléatoire, stockage privé hors racine web préfixé par tenant, antivirus, URL signées à durée courte, aucun rendu inline de SVG/HTML. Test : fichier polyglotte, `../`, double extension, quota, accès inter-tenant → 404 | À écrire avec le module |
 | 11 | Documents RH | **Non implémenté.** Exigences : permission + périmètre + journal de **lecture**, chiffrement au repos, filigrane/expiration des liens, rétention par pays | À écrire |
-| 12 | Biométrie | Aucun gabarit stocké (ADR D6). **Garde automatique** : un champ nommé template/fingerprint/iris/embedding… fait échouer la CI | Testé |
+| 12 | Biométrie | Aucun gabarit stocké (ADR D6). **Garde automatique** : un champ nommé template/fingerprint/iris/embedding… fait échouer la CI. Module `attendance` livré : garde de charge utile (lot refusé), projection brute sur liste blanche, biométrie désactivée par défaut (références légales obligatoires en base), authentification HMAC par équipement. Voir `biometric-integration.md` et `biometric-privacy.md` (analyse juridique à valider localement) | Testé (SQLite + MySQL) |
 | 13 | Moteur de paie | Voir `docs/payroll-engine.md` : séparation préparation/approbation/paiement, versionnage, instantanés, Decimal. `float` interdit (test statique) | Conception + garde |
 | 14 | Journalisation | Audit immuable (app), outbox, `request_id`, IP réelle (F-01) ; O-02, O-11 ouverts | Testé |
 | 15 | Secrets | `.env` ignoré, refus des secrets d'exemple en prod (F-11) ; O-03, O-09, O-10 ouverts | Testé |

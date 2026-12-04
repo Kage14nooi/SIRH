@@ -32,19 +32,19 @@ paths:
       - name: ordering
         required: false
         in: query
-        description: Which field to use when ordering the results.
+        description: Quel champ utiliser pour classer les résultats.
         schema:
           type: string
       - name: page
         required: false
         in: query
-        description: A page number within the paginated result set.
+        description: Un numéro de page de l'ensemble des résultats.
         schema:
           type: integer
       - name: page_size
         required: false
         in: query
-        description: Number of results to return per page.
+        description: Nombre de résultats à retourner par page.
         schema:
           type: integer
       - in: query
@@ -304,6 +304,83 @@ paths:
               schema:
                 $ref: '#/components/schemas/Ack'
           description: ''
+  /api/v1/auth/password/change/:
+    post:
+      operationId: auth_password_change_create
+      description: Changement de mot de passe de l'utilisateur connecté (mot de passe
+        actuel exigé).
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordChange'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasswordChanged'
+          description: ''
+  /api/v1/auth/sessions/:
+    get:
+      operationId: auth_sessions_list
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Session'
+          description: ''
+  /api/v1/auth/sessions/{public_id}/:
+    delete:
+      operationId: auth_sessions_destroy
+      description: 'Révoque UNE session de l''utilisateur (jamais celle d''un autre
+        : filtrée par utilisateur → 404).'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/sessions/revoke-others/:
+    post:
+      operationId: auth_sessions_revoke_others_create
+      tags:
+      - auth
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revoked'
+          description: ''
   /api/v1/company/:
     get:
       operationId: company_retrieve
@@ -330,19 +407,19 @@ paths:
       - name: ordering
         required: false
         in: query
-        description: Which field to use when ordering the results.
+        description: Quel champ utiliser pour classer les résultats.
         schema:
           type: string
       - name: page
         required: false
         in: query
-        description: A page number within the paginated result set.
+        description: Un numéro de page de l'ensemble des résultats.
         schema:
           type: integer
       - name: page_size
         required: false
         in: query
-        description: Number of results to return per page.
+        description: Nombre de résultats à retourner par page.
         schema:
           type: integer
       - in: query
@@ -500,6 +577,547 @@ paths:
               schema:
                 $ref: '#/components/schemas/Membership'
           description: ''
+  /api/v1/payroll/payslips/{public_id}/:
+    get:
+      operationId: payroll_payslips_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayslipDetail'
+          description: ''
+  /api/v1/payroll/periods/:
+    get:
+      operationId: payroll_periods_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPeriodList'
+          description: ''
+    post:
+      operationId: payroll_periods_create
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Period'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Period'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Period'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Period'
+          description: ''
+  /api/v1/payroll/regularizations/:
+    post:
+      operationId: payroll_regularizations_create
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegularizationCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RegularizationCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RegularizationCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+          description: ''
+  /api/v1/payroll/rule-sets/:
+    get:
+      operationId: payroll_rule_sets_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRuleSetList'
+          description: ''
+  /api/v1/payroll/runs/:
+    get:
+      operationId: payroll_runs_list
+      parameters:
+      - in: query
+        name: is_simulation
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: period
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRunList'
+          description: ''
+    post:
+      operationId: payroll_runs_create
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        description: 8 à 64 caractères [A-Za-z0-9_-] ; un rejeu avec la même clé ne
+          refait pas l'opération.
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RunCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RunCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RunCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/:
+    get:
+      operationId: payroll_runs_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/approve/:
+    post:
+      operationId: payroll_runs_approve_create
+      description: 'Action de cycle de vie : POST sans corps (sauf pay/reject), réponse
+        = run mis à jour.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/calculate/:
+    post:
+      operationId: payroll_runs_calculate_create
+      description: 'Action de cycle de vie : POST sans corps (sauf pay/reject), réponse
+        = run mis à jour.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/close/:
+    post:
+      operationId: payroll_runs_close_create
+      description: 'Action de cycle de vie : POST sans corps (sauf pay/reject), réponse
+        = run mis à jour.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/employees/{employee_ref}/calculations/:
+    get:
+      operationId: payroll_runs_employees_calculations_list
+      description: 'Historique complet des calculs d''un salarié pour un run : entrées,
+        règles, paramètres, trace, résultat.'
+      parameters:
+      - in: path
+        name: employee_ref
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Calculation'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/inputs/:
+    get:
+      operationId: payroll_runs_inputs_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+          description: ''
+    put:
+      operationId: payroll_runs_inputs_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Inputs'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Inputs'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Inputs'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  employees:
+                    type: integer
+          description: ''
+  /api/v1/payroll/runs/{public_id}/pay/:
+    post:
+      operationId: payroll_runs_pay_create
+      description: 'Action de cycle de vie : POST sans corps (sauf pay/reject), réponse
+        = run mis à jour.'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        schema:
+          type: string
+        description: 8 à 64 caractères [A-Za-z0-9_-] ; un rejeu avec la même clé ne
+          refait pas l'opération.
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pay'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Pay'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Pay'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/payslips/:
+    get:
+      operationId: payroll_runs_payslips_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPayslipList'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/reject/:
+    post:
+      operationId: payroll_runs_reject_create
+      description: 'Action de cycle de vie : POST sans corps (sauf pay/reject), réponse
+        = run mis à jour.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reject'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Reject'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Reject'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
+  /api/v1/payroll/runs/{public_id}/submit/:
+    post:
+      operationId: payroll_runs_submit_create
+      description: 'Action de cycle de vie : POST sans corps (sauf pay/reject), réponse
+        = run mis à jour.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - payroll
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Run'
+          description: ''
   /api/v1/permissions/:
     get:
       operationId: permissions_list
@@ -507,7 +1125,7 @@ paths:
       - name: ordering
         required: false
         in: query
-        description: Which field to use when ordering the results.
+        description: Quel champ utiliser pour classer les résultats.
         schema:
           type: string
       tags:
@@ -682,6 +1300,71 @@ components:
       - occurred_at
       - request_id
       - user_id
+    Calculation:
+      type: object
+      properties:
+        attempt:
+          type: integer
+          readOnly: true
+        employee_ref:
+          type: integer
+          readOnly: true
+        period_start:
+          type: string
+          format: date
+          readOnly: true
+        period_end:
+          type: string
+          format: date
+          readOnly: true
+        inputs:
+          readOnly: true
+        inputs_checksum:
+          type: string
+          readOnly: true
+        rule_set:
+          type: string
+          readOnly: true
+        rules_checksum:
+          type: string
+          readOnly: true
+        engine_version:
+          type: string
+          readOnly: true
+        parameters:
+          readOnly: true
+        trace:
+          readOnly: true
+        lines:
+          readOnly: true
+        totals:
+          readOnly: true
+        controls:
+          readOnly: true
+        has_errors:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - attempt
+      - controls
+      - created_at
+      - employee_ref
+      - engine_version
+      - has_errors
+      - inputs
+      - inputs_checksum
+      - lines
+      - parameters
+      - period_end
+      - period_start
+      - rule_set
+      - rules_checksum
+      - totals
+      - trace
     Code:
       type: object
       properties:
@@ -763,6 +1446,99 @@ components:
       required:
       - code
       - password
+    Element:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+        label:
+          type: string
+          maxLength: 150
+        category:
+          $ref: '#/components/schemas/ElementCategoryEnum'
+        kind:
+          $ref: '#/components/schemas/ElementKindEnum'
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+        rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - category
+      - code
+      - kind
+      - label
+    ElementCategoryEnum:
+      enum:
+      - bonus
+      - allowance
+      - benefit_in_kind
+      - deduction
+      type: string
+      description: |-
+        * `bonus` - bonus
+        * `allowance` - allowance
+        * `benefit_in_kind` - benefit_in_kind
+        * `deduction` - deduction
+    ElementKindEnum:
+      enum:
+      - fixed_amount
+      - percent_of_base
+      - per_hour
+      - per_day
+      type: string
+      description: |-
+        * `fixed_amount` - fixed_amount
+        * `percent_of_base` - percent_of_base
+        * `per_hour` - per_hour
+        * `per_day` - per_day
+    EmployeeInput:
+      type: object
+      description: |-
+        Saisie d'un salarié. La période et la devise sont IMPOSÉES par le système : elles ne se saisissent pas.
+        Les montants sont des Decimal (jamais float). Le moteur revalide tout : cette couche décrit, elle n'autorise rien.
+      properties:
+        employee_ref:
+          type: integer
+          minimum: 1
+        base_salary:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+        working_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        unpaid_absence_days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          default: '0.00'
+        standard_hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+          nullable: true
+        overtime:
+          type: array
+          items:
+            $ref: '#/components/schemas/Overtime'
+        elements:
+          type: array
+          items:
+            $ref: '#/components/schemas/Element'
+      required:
+      - base_salary
+      - employee_ref
+      - working_days
     Establishment:
       type: object
       properties:
@@ -809,6 +1585,15 @@ components:
       description: |-
         * `active` - active
         * `closed` - closed
+    Inputs:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeInput'
+      required:
+      - employees
     Invite:
       type: object
       properties:
@@ -840,9 +1625,11 @@ components:
         email:
           type: string
           format: email
+          maxLength: 254
         password:
           type: string
           writeOnly: true
+          maxLength: 128
       required:
       - email
       - password
@@ -873,6 +1660,8 @@ components:
           type: string
         two_factor_enabled:
           type: boolean
+        two_factor_required:
+          type: boolean
         companies:
           type: array
           items:
@@ -889,6 +1678,7 @@ components:
       - last_name
       - permissions
       - two_factor_enabled
+      - two_factor_required
     Membership:
       type: object
       properties:
@@ -956,6 +1746,19 @@ components:
         * `active` - active
         * `suspended` - suspended
         * `revoked` - revoked
+    Overtime:
+      type: object
+      properties:
+        tier:
+          type: string
+          maxLength: 40
+        hours:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+      required:
+      - hours
+      - tier
     PaginatedAuditLogList:
       type: object
       required:
@@ -1002,12 +1805,129 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Establishment'
+    PaginatedPayslipList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payslip'
+    PaginatedPeriodList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Period'
+    PaginatedRuleSetList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleSet'
+    PaginatedRunList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Run'
+    PasswordChange:
+      type: object
+      properties:
+        current_password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+        new_password:
+          type: string
+          writeOnly: true
+          maxLength: 128
+      required:
+      - current_password
+      - new_password
+    PasswordChanged:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        revoked_sessions:
+          type: integer
+      required:
+      - ok
+      - revoked_sessions
     PasswordResetRequest:
       type: object
       properties:
         email:
           type: string
           format: email
+          maxLength: 254
       required:
       - email
     PatchedMembershipUpdate:
@@ -1028,6 +1948,212 @@ components:
           items:
             type: string
             maxLength: 100
+    Pay:
+      type: object
+      properties:
+        reference:
+          type: string
+          maxLength: 100
+      required:
+      - reference
+    PayrollStatusEnum:
+      enum:
+      - unavailable
+      - draft
+      - validated
+      type: string
+      description: |-
+        * `unavailable` - unavailable
+        * `draft` - draft
+        * `validated` - validated
+    Payslip:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_ref:
+          type: integer
+          readOnly: true
+        currency_code:
+          type: string
+          readOnly: true
+        gross_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+        net_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+        employer_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+      required:
+      - currency_code
+      - employee_ref
+      - employer_cost
+      - gross_amount
+      - id
+      - net_amount
+    PayslipDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_ref:
+          type: integer
+          readOnly: true
+        currency_code:
+          type: string
+          readOnly: true
+        gross_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+        net_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+        employer_cost:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+        run:
+          type: string
+          format: uuid
+          readOnly: true
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/PayslipLine'
+          readOnly: true
+      required:
+      - currency_code
+      - employee_ref
+      - employer_cost
+      - gross_amount
+      - id
+      - lines
+      - net_amount
+      - run
+    PayslipLine:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        line_no:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        label:
+          type: string
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/PayslipLineKindEnum'
+          readOnly: true
+        category:
+          type: string
+          readOnly: true
+          nullable: true
+        base_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+          nullable: true
+        rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,3}(?:\.\d{0,6})?$
+          readOnly: true
+          nullable: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+          readOnly: true
+        rule_ref:
+          type: string
+          readOnly: true
+          nullable: true
+        regularizes_line:
+          type: integer
+          readOnly: true
+      required:
+      - amount
+      - base_amount
+      - category
+      - code
+      - id
+      - kind
+      - label
+      - line_no
+      - rate
+      - regularizes_line
+      - rule_ref
+    PayslipLineKindEnum:
+      enum:
+      - earning
+      - contribution_employee
+      - contribution_employer
+      - tax
+      - deduction
+      - regularization
+      - info
+      type: string
+      description: |-
+        * `earning` - earning
+        * `contribution_employee` - contribution_employee
+        * `contribution_employer` - contribution_employer
+        * `tax` - tax
+        * `deduction` - deduction
+        * `regularization` - regularization
+        * `info` - info
+    Period:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        status:
+          allOf:
+          - $ref: '#/components/schemas/PeriodStatusEnum'
+          readOnly: true
+      required:
+      - end_date
+      - id
+      - start_date
+      - status
+    PeriodStatusEnum:
+      enum:
+      - open
+      - closed
+      type: string
+      description: |-
+        * `open` - open
+        * `closed` - closed
     Permission:
       type: object
       properties:
@@ -1053,6 +2179,72 @@ components:
             type: string
       required:
       - recovery_codes
+    RegularizationCreate:
+      type: object
+      properties:
+        original_line:
+          type: integer
+          minimum: 1
+        target_period:
+          type: string
+          format: uuid
+        kind:
+          $ref: '#/components/schemas/RegularizationCreateKindEnum'
+        category:
+          $ref: '#/components/schemas/RegularizationCreateCategoryEnum'
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - amount
+      - category
+      - kind
+      - original_line
+      - reason
+      - target_period
+    RegularizationCreateCategoryEnum:
+      enum:
+      - base_salary
+      - bonus
+      - allowance
+      - benefit_in_kind
+      - overtime
+      - deduction
+      type: string
+      description: |-
+        * `base_salary` - base_salary
+        * `bonus` - bonus
+        * `allowance` - allowance
+        * `benefit_in_kind` - benefit_in_kind
+        * `overtime` - overtime
+        * `deduction` - deduction
+    RegularizationCreateKindEnum:
+      enum:
+      - earning
+      - deduction
+      type: string
+      description: |-
+        * `earning` - earning
+        * `deduction` - deduction
+    Reject:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - reason
+    Revoked:
+      type: object
+      properties:
+        revoked_sessions:
+          type: integer
+      required:
+      - revoked_sessions
     Role:
       type: object
       properties:
@@ -1086,6 +2278,221 @@ components:
           items:
             type: string
             maxLength: 100
+    RoundingModeEnum:
+      enum:
+      - half_up
+      - half_even
+      - down
+      - up
+      type: string
+      description: |-
+        * `half_up` - half_up
+        * `half_even` - half_even
+        * `down` - down
+        * `up` - up
+    RoundingScopeEnum:
+      enum:
+      - line
+      - total
+      type: string
+      description: |-
+        * `line` - line
+        * `total` - total
+    RuleSet:
+      type: object
+      properties:
+        country_code:
+          type: string
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        valid_from:
+          type: string
+          format: date
+          readOnly: true
+        valid_to:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        currency_code:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RuleSetStatusEnum'
+          readOnly: true
+        payroll_status:
+          allOf:
+          - $ref: '#/components/schemas/PayrollStatusEnum'
+          readOnly: true
+        source_url:
+          type: string
+          readOnly: true
+          nullable: true
+        is_fictional:
+          type: boolean
+          readOnly: true
+        rounding_mode:
+          allOf:
+          - $ref: '#/components/schemas/RoundingModeEnum'
+          readOnly: true
+        rounding_scope:
+          allOf:
+          - $ref: '#/components/schemas/RoundingScopeEnum'
+          readOnly: true
+      required:
+      - country_code
+      - currency_code
+      - is_fictional
+      - payroll_status
+      - rounding_mode
+      - rounding_scope
+      - source_url
+      - status
+      - valid_from
+      - valid_to
+      - version
+    RuleSetStatusEnum:
+      enum:
+      - draft
+      - sourced
+      - validated
+      - deprecated
+      type: string
+      description: |-
+        * `draft` - draft
+        * `sourced` - sourced
+        * `validated` - validated
+        * `deprecated` - deprecated
+    Run:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        period:
+          type: string
+          format: uuid
+          readOnly: true
+        is_simulation:
+          type: boolean
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/RunStatusEnum'
+          readOnly: true
+        rule_set:
+          type: string
+          readOnly: true
+        fictional_rules:
+          type: boolean
+          readOnly: true
+        error_summary:
+          readOnly: true
+          nullable: true
+        reject_reason:
+          type: string
+          readOnly: true
+        calculated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        submitted_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        approved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        paid_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        closed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - approved_at
+      - calculated_at
+      - closed_at
+      - created_at
+      - error_summary
+      - fictional_rules
+      - id
+      - is_simulation
+      - paid_at
+      - period
+      - reject_reason
+      - rule_set
+      - status
+      - submitted_at
+    RunCreate:
+      type: object
+      properties:
+        period:
+          type: string
+          format: uuid
+        is_simulation:
+          type: boolean
+          default: false
+      required:
+      - period
+    RunStatusEnum:
+      enum:
+      - draft
+      - calculated
+      - in_review
+      - approved
+      - paid
+      - closed
+      type: string
+      description: |-
+        * `draft` - draft
+        * `calculated` - calculated
+        * `in_review` - in_review
+        * `approved` - approved
+        * `paid` - paid
+        * `closed` - closed
+    Session:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        ip_address:
+          type: string
+          nullable: true
+        user_agent:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        last_seen_at:
+          type: string
+          format: date-time
+        current:
+          type: boolean
+      required:
+      - created_at
+      - current
+      - id
+      - ip_address
+      - last_seen_at
+      - user_agent
     TokenPassword:
       type: object
       description: Activation de compte et confirmation de réinitialisation.

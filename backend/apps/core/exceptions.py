@@ -45,3 +45,11 @@ def api_exception_handler(exc, context):
         response.data = {"code": code, "message": message, "details": details}
     response.data["request_id"] = get_request_info().request_id
     return response
+
+
+class TwoFactorRequired(DomainError):
+    """L'utilisateur détient une permission SENSIBLE mais n'a pas activé la 2FA (politique ENFORCE_2FA_FOR_SENSITIVE)."""
+
+    status_code = status.HTTP_403_FORBIDDEN
+    default_code = "auth.2fa_required"
+    default_detail = "Cette action exige la double authentification : activez-la dans vos paramètres de sécurité."

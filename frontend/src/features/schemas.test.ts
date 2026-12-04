@@ -46,3 +46,16 @@ describe("invitation", () => {
     expect(inviteSchema.safeParse({ email: "a@b.co", role_id: 1, scope_type: "establishment" }).success).toBe(false);
   });
 });
+
+import { passwordChangeSchema } from "./auth/schemas";
+
+describe("changement de mot de passe", () => {
+  const ok = { current_password: "ancien-mot-de-passe", new_password: "nouveau-mot-de-passe-solide", confirm: "nouveau-mot-de-passe-solide" };
+  it("accepte un changement valide", () => expect(passwordChangeSchema.safeParse(ok).success).toBe(true));
+  it("refuse un mot de passe trop court, différent de la confirmation, ou identique à l'actuel", () => {
+    expect(passwordChangeSchema.safeParse({ ...ok, new_password: "court", confirm: "court" }).success).toBe(false);
+    expect(passwordChangeSchema.safeParse({ ...ok, confirm: "autre-mot-de-passe-solide" }).success).toBe(false);
+    const same = "meme-mot-de-passe-solide";
+    expect(passwordChangeSchema.safeParse({ current_password: same, new_password: same, confirm: same }).success).toBe(false);
+  });
+});

@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "apps.audit",
     "apps.localization",
     "apps.payroll",
+    "apps.attendance",
 ]
 
 MIDDLEWARE = [
@@ -95,7 +96,7 @@ REST_FRAMEWORK = {
     # Nombre de proxys de confiance devant Django (Nginx = 1) : DRF n'utilise que la dernière entrée
     # de X-Forwarded-For, sinon le throttle serait contournable en forgeant l'en-tête.
     "NUM_PROXIES": int(env("TRUSTED_PROXY_HOPS", "1")),
-    "DEFAULT_THROTTLE_RATES": {"login": env("LOGIN_THROTTLE_RATE", "10/min"), "password_reset": "5/min", "token": "10/min"},
+    "DEFAULT_THROTTLE_RATES": {"login": env("LOGIN_THROTTLE_RATE", "10/min"), "password_reset": "5/min", "token": "10/min", "device_ingest": "600/min"},
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PAGINATION_CLASS": "apps.core.pagination.StandardPagination",
     "DEFAULT_FILTER_BACKENDS": ["django_filters.rest_framework.DjangoFilterBackend", "rest_framework.filters.OrderingFilter"],
@@ -125,6 +126,13 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "DEFAULT_GENERATOR_CLASS": "apps.core.schema.TenantSafeSchemaGenerator",
+    # Noms explicites des énumérations dont le champ porte le même nom dans plusieurs modules (kind, status).
+    "ENUM_NAME_OVERRIDES": {
+        "DeviceStatusEnum": "apps.attendance.models.Device.STATUS",
+        "AnomalyStatusEnum": "apps.attendance.models.AttendanceAnomaly.STATUS",
+        "CorrectionStatusEnum": "apps.attendance.models.AttendanceCorrection.STATUS",
+        "CorrectionKindEnum": "apps.attendance.models.AttendanceCorrection.KINDS",
+    },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAuthenticated"],
 }
 
@@ -166,3 +174,20 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": "INFO"},
     "loggers": {"django.security": {"level": "WARNING"}, "apps.security": {"level": "INFO"}},
 }
+
+# 2FA obligatoire pour les permissions SENSIBLES (architecture.md §6). Désactivée par défaut en dev/test pour ne pas
+# gêner le développement ; config.settings.prod la force. Voir core.permission_registry pour la liste des codes sensibles.
+ENFORCE_2FA_FOR_SENSITIVE = env("ENFORCE_2FA_FOR_SENSITIVE", "false") == "true"
+
+# --- Pointage (apps/attendance) ----------------------------------------------------------------------------------
+ATTENDANCE_AUTH_WINDOW_SECONDS = 300          # tolérance d'horloge d'une requête signée (anti-rejeu)
+ATTENDANCE_NONCE_TTL_SECONDS = 900            # un identifiant de requête ne sert qu'une fois pendant ce délai
+ATTENDANCE_DEVICE_RATE_PER_MINUTE = 120       # requêtes authentifiées par terminal et par minute
+ATTENDANCE_SECRET_GRACE_HOURS = 24            # l'ancien secret reste valable pendant la rotation
+# Interrogation (pull) : AUCUN réseau autorisé par défaut (garde SSRF). Lister les plages des pointeuses, ex. "10.20.0.0/16".
+ATTENDANCE_PULL_ALLOWED_CIDRS = [c.strip() for c in env("ATTENDANCE_PULL_ALLOWED_CIDRS", "").split(",") if c.strip()]
+CELERY_BEAT_SCHEDULE.update({
+    "attendance-sync-pull-devices": {"task": "apps.attendance.tasks.sync_pull_devices", "schedule": 60.0},
+    "attendance-detect-silent-devices": {"task": "apps.attendance.tasks.detect_silent_devices", "schedule": 300.0},
+    "attendance-purge-expired": {"task": "apps.attendance.tasks.purge_expired", "schedule": 86400.0},
+})

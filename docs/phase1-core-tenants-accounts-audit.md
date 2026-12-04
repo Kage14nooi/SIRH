@@ -1,6 +1,6 @@
 # Phase 1 : core, tenants, accounts, audit
 
-Statut : **tranche 1 implémentée** (socle d'isolation, authentification par session, RBAC, outbox, audit). Voir « Reste à faire » avant de déclarer la phase terminée.
+Statut : **phase 1 terminée côté code** (isolation, authentification, 2FA, invitations, rôles et accès, sessions, audit, outbox). Restent uniquement des décisions de politique (voir fin de document).
 
 ## Objectif
 Garantir l'isolation multi-tenant en échec fermé, authentifier par session serveur, évaluer les permissions côté backend, journaliser de façon immuable via l'outbox.
@@ -55,11 +55,17 @@ Isolation du manager, écriture inter-tenant refusée, 404 inter-tenant, révoca
 - `outbox_event.company_id` rendu nullable (événements de connexion sans entreprise) : `10_transverse.sql` mis à jour.
 - IP : `REMOTE_ADDR` seulement ; l'IP réelle derrière Nginx demande une liste de proxys de confiance.
 
-## Reste à faire (phase 1)
-1. 2FA TOTP + codes de secours (modèle prêt, flux non codé).
-2. Invitation d'utilisateur, activation, réinitialisation de mot de passe.
-3. Gestion des rôles et accès (endpoints), liste/révocation des sessions actives.
-4. Endpoint de lecture de l'audit (`audit.log.read`).
-5. Cache de la matrice de permissions (aujourd'hui 2 requêtes par appel protégé).
-6. Services `backend` / `worker` / `beat` dans `docker-compose.yml`, CI GitLab, `import-linter`, schéma OpenAPI.
-7. Décisions ouvertes de `architecture.md` §13 (chiffrement des champs, stockage fichiers, rétention).
+## Ajouts de fin de phase
+- **Registre de permissions** (`core/permission_registry.py`) : chaque app déclare son catalogue ; plus d'import inversé entre apps (vérifié par `core/tests/test_dependencies.py`, qui remplace `import-linter`).
+- **2FA obligatoire pour les permissions sensibles** (paie, gestion des accès, audit) : `ENFORCE_2FA_FOR_SENSITIVE`, forcé en production ; `/me` renvoie `two_factor_required` et l'interface affiche une bannière.
+- **Sessions actives** : liste, révocation d'une session, révocation des autres ; clé de session stockée chiffrée. **Changement de mot de passe** (mot de passe actuel exigé, échecs comptés, autres sessions révoquées, e-mail d'alerte).
+- **Cache de permissions par requête** (une seule évaluation par requête, vidé après toute modification d'accès).
+- **Immuabilité garantie par la base** (triggers MySQL) : `audit_log`, historique de calcul et paiement en ajout seul ; bulletins, lignes et instantanés figés dès l'approbation. Vérifié avec l'utilisateur SQL applicatif. Prérequis serveur : `log_bin_trust_function_creators=1` (voir `docker-compose.yml`).
+- **Infrastructure** : services backend, worker, beat, frontend, Nginx durci ; pipeline CI ; schéma OpenAPI sans avertissement.
+
+## Décisions à prendre (non techniques)
+1. **Chiffrement des champs** : clé globale provisoire (secret TOTP, sessions) ; politique par tenant et rotation à décider.
+2. **Stockage des fichiers** (bulletins PDF, pièces) : disque, S3 compatible ou autre.
+3. **Rétention** des données de pointage et de paie par pays (avis juridique).
+4. Premier modèle de terminal de pointage (voir `docs/biometric-integration.md`).
+5. Limites connues : pas de liste d'appareils « de confiance », pas de contrôle de mots de passe compromis, SSO prévu mais non réalisé.

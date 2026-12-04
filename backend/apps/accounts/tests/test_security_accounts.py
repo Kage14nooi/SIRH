@@ -8,6 +8,7 @@ from django.core import mail
 from rest_framework.test import APIClient
 
 from apps.accounts import permissions as perms
+from apps.audit.permissions import AUDIT_READ
 from apps.accounts import services, two_factor
 from apps.accounts.models import AccessRole, Membership, User
 from apps.core import relay
@@ -127,7 +128,7 @@ def test_low_privilege_manager_cannot_alter_or_delete_a_more_powerful_role(low_m
     with tenant_context(company.id):
         from apps.accounts.models import Permission, RolePermission
         role = AccessRole.objects.create(company=company, name="Auditeur")
-        RolePermission.objects.create(role=role, permission=Permission.objects.get(code=perms.AUDIT_READ))
+        RolePermission.objects.create(role=role, permission=Permission.objects.get(code=AUDIT_READ))
     assert client.patch(f"/api/v1/roles/{role.id}/", {"permissions": []}, format="json").data["code"] == "access.hierarchy"
     assert client.delete(f"/api/v1/roles/{role.id}/").status_code == 403
 

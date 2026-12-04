@@ -35,3 +35,5 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 USE_X_FORWARDED_HOST = False
 ENABLE_API_DOCS = env("ENABLE_API_DOCS", "false") == "true"
+# En production la 2FA des permissions sensibles n'est pas optionnelle (aucune variable d'environnement ne la retire).
+ENFORCE_2FA_FOR_SENSITIVE = True

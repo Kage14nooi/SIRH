@@ -1,4 +1,5 @@
 from apps.accounts import permissions as perms
+from apps.audit.permissions import AUDIT_READ
 from apps.audit.models import AuditLog
 from apps.core import relay
 
@@ -8,7 +9,7 @@ def test_audit_read_is_scoped_filtered_and_permissioned(make_company, make_user,
     relay.relay_pending()
     grant(user, a, [])
     assert api(user, a).get("/api/v1/audit/").status_code == 403
-    grant(user, a, [perms.AUDIT_READ])
+    grant(user, a, [AUDIT_READ])
     r = api(user, a).get("/api/v1/audit/")
     assert r.status_code == 200 and r.data["count"] >= 2
     assert {x["action"] for x in r.data["results"]} >= {"company.created", "membership.created"}

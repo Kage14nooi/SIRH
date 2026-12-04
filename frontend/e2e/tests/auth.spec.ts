@@ -29,8 +29,14 @@ test("administrateur : tableau de bord et navigation complète", async ({ page }
   for (const label of ["Tableau de bord", "Entreprise", "Utilisateurs", "Rôles et permissions", "Journal d'audit", "Paramètres"]) {
     await expect(nav.getByRole("link", { name: label })).toBeVisible();
   }
-  // Modules métier non branchés : absents de la navigation.
-  await expect(nav.getByRole("link", { name: "Paie" })).toHaveCount(0);
+  // Modules dont le serveur n'existe pas encore : absents. La paie a un backend (l'admin en détient les permissions) mais
+  // pas encore d'interface : elle apparaît avec une page d'attente honnête, jamais avec de fausses données.
+  for (const absent of ["Employés", "Contrats", "Congés", "Présences", "Workflows"]) {
+    await expect(nav.getByRole("link", { name: absent })).toHaveCount(0);
+  }
+  await nav.getByRole("link", { name: "Paie" }).click();
+  await expect(page.getByText("Module en cours de conception")).toBeVisible();
+  await expect(page.getByText(/pas encore développée/)).toBeVisible();
 });
 
 test("lecteur (permission unique) : la navigation est restreinte et l'API refuse le reste", async ({ page }) => {
@@ -75,4 +81,19 @@ test("changement de langue", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
   await page.getByLabel("Interface language").selectOption("fr");
   await expect(page.getByRole("heading", { name: "Paramètres" })).toBeVisible();
+});
+
+test("paramètres de sécurité : la session courante est listée, le formulaire de mot de passe valide côté client", async ({ page }) => {
+  await login(page, ADMIN);
+  await page.goto("/settings");
+  const sessions = page.getByRole("heading", { name: "Sessions actives" }).locator("xpath=ancestor::div[contains(@class,'rounded-lg')][1]");
+  await expect(sessions.getByText("Cette session")).toBeVisible();
+  await expect(sessions.getByRole("button", { name: "Déconnecter toutes les autres sessions" })).toBeVisible();
+
+  // Aucun envoi réel (le mot de passe de démonstration ne doit pas changer) : validation locale uniquement.
+  await page.getByLabel("Mot de passe actuel").fill("x");
+  await page.getByLabel("Nouveau mot de passe", { exact: true }).fill("court");
+  await page.getByLabel("Confirmer le nouveau mot de passe").fill("autre");
+  await page.getByRole("button", { name: "Changer le mot de passe" }).click();
+  await expect(page.getByText("12 caractères minimum.")).toBeVisible();
 });

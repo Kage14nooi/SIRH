@@ -6,6 +6,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useSession } from "@/features/auth/session";
+import { PasswordCard } from "@/features/settings/components/password-card";
+import { SessionsCard } from "@/features/settings/components/sessions-card";
 import { TwoFactorCard } from "@/features/settings/components/two-factor-card";
 
 export default function SettingsPage() {
@@ -45,9 +47,11 @@ export default function SettingsPage() {
             </div>
           </CardContent>
         </Card>
-        <div className="xl:col-span-2">
+        <div className="xl:col-span-2" id="security">
           <TwoFactorCard />
         </div>
+        <PasswordCard />
+        <SessionsCard />
       </div>
     </>
   );

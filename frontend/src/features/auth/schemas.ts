@@ -35,3 +35,13 @@ export const disableTwoFactorSchema = z.object({
   code: z.string().trim().min(1, "required").max(32, "tooLong"),
 });
 export type DisableTwoFactorValues = z.infer<typeof disableTwoFactorSchema>;
+
+export const passwordChangeSchema = z
+  .object({
+    current_password: z.string().min(1, "required"),
+    new_password: password,
+    confirm: z.string().min(1, "required"),
+  })
+  .refine((v) => v.new_password === v.confirm, { path: ["confirm"], message: "passwordMismatch" })
+  .refine((v) => v.new_password !== v.current_password, { path: ["new_password"], message: "passwordSame" });
+export type PasswordChangeValues = z.infer<typeof passwordChangeSchema>;

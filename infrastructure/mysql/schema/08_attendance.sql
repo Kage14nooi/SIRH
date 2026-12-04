@@ -1,4 +1,18 @@
 -- =============================================================================
+-- ÉCARTS DE L'IMPLÉMENTATION (apps/attendance, modèles Django = source de vérité tant que le module Employés n'existe
+-- pas). Détail et raisons : docs/biometric-integration.md §11.
+--   * Tables nommées attendance_device, attendance_device_user, attendance_raw_punch, attendance_event, attendance_daily,
+--     attendance_anomaly, attendance_correction (préfixe d'app) ; `employee_ref` sans clé étrangère (phase 2).
+--   * Secret de l'équipement : stocké CHIFFRÉ (Fernet, clé globale provisoire) et non en coffre (`secret_ref`) : la
+--     vérification HMAC exige le secret côté serveur. Intégration d'un coffre = décision ouverte.
+--   * Déduplication au niveau ÉVÉNEMENT (unique company+dedup_key), pas du brut : le brut garde aussi doublons et refus
+--     (statut + motif) ; sa charge est une PROJECTION sur liste blanche, jamais le message d'origine.
+--   * Ajouts : annulation d'un pointage par correction approuvée (jamais de suppression), quatre yeux en base,
+--     politique par établissement (AttendancePolicy), consentements (BiometricConsent), retention_days sans défaut,
+--     rattachement tardif d'un identifiant de terminal à un salarié.
+--   * Non réalisés : work_schedule / employee_work_schedule, heures supplémentaires et retards (planning et contrats
+--     requis), validité datée des correspondances (valid_from / valid_to).
+-- =============================================================================
 -- 08 : Pointage biométrique. AUCUN gabarit biométrique : seulement des événements.
 -- raw_punch est immuable ; son état (reçu / normalisé / orphelin) n'est pas stocké :
 -- il se déduit de l'existence d'une ligne attendance_event liée.

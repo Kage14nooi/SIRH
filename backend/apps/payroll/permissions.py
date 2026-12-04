@@ -21,3 +21,7 @@ CATALOG = [
     (CALCULATION_READ, "Consulter le détail des calculs de paie"),
     (RULESET_READ, "Consulter les jeux de règles de paie"),
 ]
+
+# Sensibles : exigent la 2FA quand la politique est active (accounts.api_permissions). La lecture des jeux de règles
+# (métadonnées publiques) ne l'est pas.
+SENSITIVE = (PERIOD_MANAGE, RUN_PREPARE, RUN_APPROVE, RUN_PAY, RUN_CLOSE, PAYSLIP_READ, CALCULATION_READ)

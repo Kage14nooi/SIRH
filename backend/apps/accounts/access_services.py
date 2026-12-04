@@ -101,6 +101,7 @@ def update_membership(*, actor: User, membership: Membership, status=None, role:
     if changes:
         membership.save()
         events.publish("membership.updated", aggregate_type="membership", aggregate_id=membership.id, changes=changes)
+        selectors.clear_permission_cache()
     return membership
 
 
@@ -150,6 +151,7 @@ def update_role(*, actor: User, role: AccessRole, name: str | None, permission_c
         changes["permissions"] = {"added": sorted(new - old), "removed": sorted(old - new)}
     if changes:
         events.publish("role.updated", aggregate_type="role", aggregate_id=role.id, changes=changes)
+        selectors.clear_permission_cache()
     return role
 
 
@@ -164,3 +166,4 @@ def delete_role(*, actor: User, role: AccessRole) -> None:
     RolePermission.objects.filter(role=role).delete()
     role.delete()
     events.publish("role.deleted", aggregate_type="role", aggregate_id=role_id, changes={"name": name})
+    selectors.clear_permission_cache()

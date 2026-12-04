@@ -1,6 +1,7 @@
 import pytest
 
 from apps.accounts import permissions as perms
+from apps.audit.permissions import AUDIT_READ
 from apps.accounts.models import AccessRole, Membership
 
 
@@ -13,7 +14,7 @@ def admin_ctx(make_company, api):
 def test_permission_catalog(admin_ctx):
     _, client = admin_ctx
     codes = {p["code"] for p in client.get("/api/v1/permissions/").data}
-    assert perms.ROLES_MANAGE in codes and perms.AUDIT_READ in codes
+    assert perms.ROLES_MANAGE in codes and AUDIT_READ in codes
 
 
 def test_role_crud(admin_ctx):
@@ -21,8 +22,8 @@ def test_role_crud(admin_ctx):
     r = client.post("/api/v1/roles/", {"name": "RH junior", "permissions": [perms.ROLES_READ]}, format="json")
     assert r.status_code == 201 and r.data["permissions"] == [perms.ROLES_READ] and not r.data["is_system"]
     rid = r.data["id"]
-    r = client.patch(f"/api/v1/roles/{rid}/", {"permissions": [perms.AUDIT_READ], "name": "RH"}, format="json")
-    assert r.data["name"] == "RH" and r.data["permissions"] == [perms.AUDIT_READ]
+    r = client.patch(f"/api/v1/roles/{rid}/", {"permissions": [AUDIT_READ], "name": "RH"}, format="json")
+    assert r.data["name"] == "RH" and r.data["permissions"] == [AUDIT_READ]
     assert client.delete(f"/api/v1/roles/{rid}/").status_code == 204
     assert client.get(f"/api/v1/roles/{rid}/").status_code == 404
 
@@ -52,7 +53,7 @@ def test_role_in_use_cannot_be_deleted(admin_ctx):
 def test_role_escalation_is_blocked(make_company, make_user, grant, api):
     company, user = make_company(), make_user()
     grant(user, company, [perms.ROLES_MANAGE, perms.ROLES_READ])
-    r = api(user, company).post("/api/v1/roles/", {"name": "Super", "permissions": [perms.AUDIT_READ]}, format="json")
+    r = api(user, company).post("/api/v1/roles/", {"name": "Super", "permissions": [AUDIT_READ]}, format="json")
     assert r.status_code == 403 and r.data["code"] == "access.escalation"
 
 

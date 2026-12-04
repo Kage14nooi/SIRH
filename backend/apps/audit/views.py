@@ -1,6 +1,6 @@
 from rest_framework.generics import ListAPIView
 
-from apps.accounts.permissions import AUDIT_READ
+from .permissions import AUDIT_READ
 
 from . import selectors
 from .filters import AuditLogFilter

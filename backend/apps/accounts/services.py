@@ -11,7 +11,7 @@ from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
 
-from apps.core import events
+from apps.core import events, permission_registry
 from apps.core.exceptions import AccountLocked, InvalidCredentials
 from apps.core.tenant_context import tenant_context
 from apps.tenants import services as tenants_services
@@ -92,7 +92,7 @@ def register_failure(user: User, now=None) -> None:
 
 def sync_permission_catalog() -> None:
     """Aligne la table `permission` sur le catalogue du code (idempotent)."""
-    for code, description in perms.CATALOG:
+    for code, description in permission_registry.catalog():
         Permission.objects.update_or_create(
             code=code, defaults={"module": code.split(".")[0], "description": description}
         )
@@ -105,7 +105,7 @@ def provision_system_roles(company) -> dict[str, AccessRole]:
     sync_permission_catalog()
     by_code = {p.code: p for p in Permission.objects.all()}
     roles = {}
-    for name, codes in perms.SYSTEM_ROLES.items():
+    for name, codes in perms.system_roles().items():
         role, _ = AccessRole.objects.get_or_create(company=company, name=name, defaults={"is_system": True})
         for code in codes:
             RolePermission.objects.get_or_create(company=company, role=role, permission=by_code[code])

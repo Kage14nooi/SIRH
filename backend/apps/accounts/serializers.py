@@ -74,3 +74,17 @@ class InviteSerializer(serializers.Serializer):
 class MembershipUpdateSerializer(serializers.Serializer):
     status = serializers.ChoiceField(choices=["active", "suspended", "revoked"], required=False)
     role_id = serializers.IntegerField(required=False)
+
+
+class PasswordChangeSerializer(serializers.Serializer):
+    current_password = serializers.CharField(trim_whitespace=False, write_only=True, max_length=128)
+    new_password = serializers.CharField(trim_whitespace=False, write_only=True, max_length=128)
+
+
+class SessionSerializer(serializers.Serializer):
+    id = serializers.UUIDField(source="public_id")
+    ip_address = serializers.CharField(allow_null=True)
+    user_agent = serializers.CharField()
+    created_at = serializers.DateTimeField()
+    last_seen_at = serializers.DateTimeField()
+    current = serializers.BooleanField()

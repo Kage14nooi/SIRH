@@ -58,7 +58,10 @@
     "userMenu": "Menu utilisateur",
     "settings": "Paramètres",
     "forbiddenTitle": "Accès non autorisé",
-    "forbiddenBody": "Vous n'avez pas la permission de consulter cette page. Si vous pensez que c'est une erreur, contactez un administrateur."
+    "forbiddenBody": "Vous n'avez pas la permission de consulter cette page. Si vous pensez que c'est une erreur, contactez un administrateur.",
+    "twoFactorRequiredTitle": "Double authentification requise",
+    "twoFactorRequiredBody": "Votre rôle donne accès à des fonctions sensibles. Elles resteront bloquées tant que la double authentification n'est pas activée.",
+    "twoFactorRequiredAction": "Activer maintenant"
   },
   "validation": {
     "required": "Ce champ est obligatoire.",
@@ -66,7 +69,8 @@
     "tooLong": "Texte trop long.",
     "passwordMin": "12 caractères minimum.",
     "passwordMismatch": "Les mots de passe ne correspondent pas.",
-    "countryCode": "Code pays sur 2 lettres (ex. MG)."
+    "countryCode": "Code pays sur 2 lettres (ex. MG).",
+    "passwordSame": "Le nouveau mot de passe doit différer de l'actuel."
   },
   "errors": {
     "generic": "Une erreur est survenue. Réessayez.",
@@ -96,7 +100,10 @@
     "membership_bad_transition": "Ce changement de statut n'est pas possible.",
     "establishment_code_taken": "Ce code d'établissement existe déjà.",
     "throttled": "Trop de tentatives. Patientez un instant.",
-    "not_found": "Élément introuvable."
+    "not_found": "Élément introuvable.",
+    "auth_2fa_required": "Cette action exige la double authentification : activez-la dans Paramètres.",
+    "auth_current_password_invalid": "Mot de passe actuel incorrect.",
+    "auth_password_unchanged": "Le nouveau mot de passe doit différer de l'actuel."
   },
   "auth": {
     "brand": {
@@ -288,6 +295,27 @@
       "description": "Affichage de l'interface.",
       "language": "Langue de l'interface"
     },
+    "password": {
+      "title": "Mot de passe",
+      "description": "Changer de mot de passe ferme toutes vos autres sessions ouvertes.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "hint": "{min} caractères minimum, évitez les mots de passe courants.",
+      "submit": "Changer le mot de passe",
+      "changed": "{count, plural, =0 {Mot de passe modifié.} one {Mot de passe modifié. # autre session fermée.} other {Mot de passe modifié. # autres sessions fermées.}}"
+    },
+    "sessions": {
+      "title": "Sessions actives",
+      "description": "Appareils actuellement connectés à votre compte. Révoquez ceux que vous ne reconnaissez pas.",
+      "current": "Cette session",
+      "lastSeen": "Dernière activité",
+      "unknownDevice": "Appareil inconnu",
+      "revoke": "Révoquer",
+      "revoked": "Session révoquée.",
+      "revokeOthers": "Déconnecter toutes les autres sessions",
+      "revokedOthers": "{count, plural, =0 {Aucune autre session.} one {# session fermée.} other {# sessions fermées.}}"
+    },
     "twoFactor": {
       "title": "Double authentification",
       "description": "Protégez votre compte avec un code à usage unique généré par une application d'authentification.",
@@ -312,6 +340,6 @@
   },
   "planned": {
     "title": "Module en cours de conception",
-    "body": "Ce module sera disponible en phase {phase}. Il n'est pas encore relié au backend."
+    "body": "L'interface de ce module n'est pas encore développée (prévue en phase {phase}). Les fonctions déjà livrées côté serveur restent accessibles par l'API."
   }
 }

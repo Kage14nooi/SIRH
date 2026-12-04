@@ -217,13 +217,39 @@ def test_money_never_uses_float():
 
 BIOMETRIC = re.compile(r"template|fingerprint|minutia|iris|faceprint|face_?vector|biometric|embedding", re.I)
 
+# Champs de GOUVERNANCE biométrique (indicateurs et références de documents), jamais de donnée biométrique. Chacun est
+# limité à un type incapable de porter un gabarit ou une image : booléen, JSON de libellés, chaîne <= 255 caractères.
+GOVERNANCE_FIELDS = {
+    "attendance.AttendancePolicy.biometric_allowed": "BooleanField",
+    "attendance.AttendancePolicy.biometric_methods": "JSONField",
+    "attendance.AttendancePolicy.biometric_legal_basis_ref": "CharField",
+    "attendance.AttendancePolicy.biometric_assessment_ref": "CharField",
+    "attendance.AttendancePolicy.biometric_consent_required": "BooleanField",
+}
+
 
 def test_no_model_can_store_raw_biometric_data():
-    """Règle CLAUDE.md / ADR D6 : jamais de gabarit biométrique, uniquement des événements de pointage."""
-    offenders = [f"{m._meta.label}.{f.name}" for m in django_apps.get_models()
-                 if m._meta.app_label not in {"auth", "contenttypes", "sessions"}
-                 for f in m._meta.get_fields() if BIOMETRIC.search(f.name)]
-    assert offenders == [], f"Champ biométrique interdit : {offenders}"
+    """Règle CLAUDE.md / ADR D6 : jamais de gabarit biométrique, uniquement des événements de pointage.
+    Un champ dont le nom évoque la biométrie n'est admis que s'il figure dans la liste blanche de gouvernance ET si son
+    type ne peut pas contenir de donnée (booléen, JSON, chaîne courte)."""
+    offenders = []
+    for m in django_apps.get_models():
+        if m._meta.app_label in {"auth", "contenttypes", "sessions"}:
+            continue
+        for f in m._meta.get_fields():
+            label = f"{m._meta.label}.{f.name}"
+            if not BIOMETRIC.search(f.name):
+                continue
+            expected = GOVERNANCE_FIELDS.get(label)
+            too_long = expected == "CharField" and getattr(f, "max_length", 0) > 255
+            if expected != type(f).__name__ or too_long:
+                offenders.append(label)
+    assert offenders == [], f"Champ biométrique interdit ou mal typé : {offenders}"
+
+
+def test_governance_allowlist_has_no_stale_entries():
+    existing = {f"{m._meta.label}.{f.name}" for m in django_apps.get_models() for f in m._meta.get_fields()}
+    assert set(GOVERNANCE_FIELDS) <= existing
 
 
 def test_container_does_not_run_as_root():

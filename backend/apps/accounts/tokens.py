@@ -7,17 +7,15 @@ import secrets
 from datetime import timedelta
 
 from django.conf import settings
-from django.contrib.auth.password_validation import validate_password
-from django.core.exceptions import ValidationError as DjangoValidationError
 from django.core.mail import send_mail
 from django.db import transaction
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
 
 from apps.core import events
 from apps.core.exceptions import DomainError
 
-from .models import Membership, User, UserToken
+from .models import Membership, User, UserSession, UserToken
+from .passwords import check_password_policy
 
 
 class InvalidToken(DomainError):
@@ -56,13 +54,6 @@ def _consume(raw: str, purpose: str) -> User:
     token.used_at = timezone.now()
     token.save(update_fields=["used_at"])
     return token.user
-
-
-def _check_password_policy(password: str, user: User) -> None:
-    try:
-        validate_password(password, user)
-    except DjangoValidationError as exc:
-        raise ValidationError({"password": list(exc.messages)}) from exc
 
 
 def _link(path: str, raw: str) -> str:
@@ -110,18 +101,19 @@ def request_password_reset(email: str) -> None:
 @transaction.atomic
 def confirm_password_reset(raw: str, password: str) -> None:
     user = _consume(raw, "reset")
-    _check_password_policy(password, user)
+    check_password_policy(password, user)
     user.set_password(password)  # change le hash de session : les sessions ouvertes sont invalidées
     user.failed_login_count = 0
     user.locked_until = None
     user.save(update_fields=["password", "failed_login_count", "locked_until", "updated_at"])
+    UserSession.objects.filter(user=user).delete()  # plus aucune session active ne reste listée
     events.publish("auth.password_reset", aggregate_type="user", aggregate_id=user.id, company_id=None)
 
 
 @transaction.atomic
 def activate_account(raw: str, password: str) -> None:
     user = _consume(raw, "invite")
-    _check_password_policy(password, user)
+    check_password_policy(password, user)
     user.set_password(password)
     user.status = "active"
     user.save(update_fields=["password", "status", "updated_at"])

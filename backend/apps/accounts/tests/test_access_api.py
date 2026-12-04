@@ -1,4 +1,5 @@
 from apps.accounts import permissions as perms
+from apps.audit.permissions import AUDIT_READ
 from apps.core.tenant_context import tenant_context
 from apps.tenants.models import Establishment
 
@@ -17,7 +18,7 @@ def test_roles_list_is_tenant_scoped(make_user, make_company, grant, api):
     names = [x["name"] for x in r.data]
     assert "Administrateur" in names and len(names) == len(set(names))
     admin = next(x for x in r.data if x["name"] == "Administrateur")
-    assert perms.AUDIT_READ in admin["permissions"]
+    assert AUDIT_READ in admin["permissions"]
     assert len(names) == 3  # Administrateur, Employé, + le rôle de test : aucun rôle de b
 
 

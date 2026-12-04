@@ -73,6 +73,26 @@ class UserRecoveryCode(models.Model):
         db_table = "user_recovery_code"
 
 
+class UserSession(models.Model):
+    """Session active d'un utilisateur, pour la LISTER et la RÉVOQUER (le cache de session ne sait pas énumérer par
+    utilisateur). La clé de session est un secret : stockée CHIFFRÉE (déchiffrée seulement pour révoquer) ;
+    `session_hash` (SHA-256) sert à reconnaître la session courante sans exposer la clé.
+    """
+
+    public_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="sessions")
+    session_hash = models.CharField(max_length=64, unique=True)
+    session_key_enc = models.BinaryField(editable=False)
+    ip_address = models.CharField(max_length=45, null=True, blank=True)
+    user_agent = models.CharField(max_length=200, blank=True, default="")
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_seen_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "user_session"
+        indexes = [models.Index(fields=["user", "created_at"], name="ix_user_session_user")]
+
+
 class UserToken(models.Model):
     """Jeton à usage unique (invitation, réinitialisation). Seul le hash SHA-256 est stocké."""
 

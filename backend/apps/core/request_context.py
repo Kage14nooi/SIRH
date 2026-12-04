@@ -23,3 +23,8 @@ def set_request_info(info: RequestInfo):
 
 def reset_request_info(token) -> None:
     _info.reset(token)
+
+
+# Cache des permissions EFFECTIVES pour la durée d'UNE requête (None hors requête : aucun cache, tests et tâches).
+# Évite de réinterroger la base à chaque contrôle de permission au sein d'une même requête.
+permission_cache: ContextVar[dict | None] = ContextVar("permission_cache", default=None)

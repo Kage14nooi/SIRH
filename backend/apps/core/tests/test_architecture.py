@@ -13,6 +13,7 @@ NON_TENANT_ALLOWLIST = {
     "accounts.Permission",  # catalogue global
     "accounts.UserRecoveryCode",  # liés à l'identité globale
     "accounts.UserToken",         # idem (invitation / réinitialisation)
+    "accounts.UserSession",       # idem : session d'un utilisateur GLOBAL, filtrée par utilisateur dans chaque requête
     "core.OutboxEvent",     # outbox (company_id nullable, sans FK)
     "audit.AuditLog",       # journal immuable (company_id nullable, sans FK)
     "localization.RuleSet",     # jeux de règles : données GLOBALES versionnées

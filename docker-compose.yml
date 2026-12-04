@@ -34,7 +34,9 @@ services:
       MYSQL_USER: sirh
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?definir dans .env}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?definir dans .env}
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    # log_bin_trust_function_creators : sans lui, MySQL (journal binaire actif) refuse CREATE TRIGGER à un utilisateur sans SUPER.
+    # Nos triggers (immuabilité de l'audit et de la paie) sont déterministes : c'est le réglage prévu. À reproduire sur un MySQL géré.
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci --log-bin-trust-function-creators=1
     volumes: [mysql_data:/var/lib/mysql]
     healthcheck:
       # TCP (127.0.0.1) : pendant l'initialisation, le serveur temporaire n'écoute que sur le socket.

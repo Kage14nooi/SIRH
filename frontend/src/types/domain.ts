@@ -26,6 +26,8 @@ export interface Me {
   first_name: string;
   last_name: string;
   two_factor_enabled: boolean;
+  /** Politique serveur : la 2FA est EXIGÉE pour les permissions sensibles de cet utilisateur et pas encore activée. */
+  two_factor_required: boolean;
   companies: Company[];
   permissions: string[];
 }
@@ -85,4 +87,13 @@ export interface AuditEntry {
   changes: unknown;
   ip_address: string | null;
   request_id: string | null;
+}
+
+export interface SessionInfo {
+  id: string;
+  ip_address: string | null;
+  user_agent: string;
+  created_at: string;
+  last_seen_at: string;
+  current: boolean;
 }

@@ -2,6 +2,7 @@
 company_id EXPLICITE : c'est le point où le tenant est résolu, donc avant tout contexte."""
 import uuid
 
+from apps.core.request_context import permission_cache
 from apps.tenants.models import Company
 
 from .models import AccessRole, Membership, RolePermission
@@ -37,13 +38,27 @@ def effective_permission_codes(user, company_id) -> frozenset[str]:
     Sans cette restriction, un rôle donné « à soi-même » agirait sur toute l'entreprise."""
     if not user.is_active:
         return frozenset()
+    cache = permission_cache.get()
+    key = (user.id, company_id)
+    if cache is not None and key in cache:
+        return cache[key]
     role_ids = Membership.unscoped.filter(
         company_id=company_id, user=user, status="active", scope_type="company"
     ).values("role_id")
-    return frozenset(
+    codes = frozenset(
         RolePermission.unscoped.filter(company_id=company_id, role_id__in=role_ids)
         .values_list("permission__code", flat=True)
     )
+    if cache is not None:
+        cache[key] = codes
+    return codes
+
+
+def clear_permission_cache() -> None:
+    """À appeler après toute modification d'accès ou de rôle au sein d'une requête (le cache est par requête)."""
+    cache = permission_cache.get()
+    if cache is not None:
+        cache.clear()
 
 
 def membership_scopes(user, company_id, permission_code):

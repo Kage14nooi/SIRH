@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -11,7 +12,7 @@ import { Topbar } from "./topbar";
 
 function ShellBody({ children }: { children: React.ReactNode }) {
   const t = useTranslations("shell");
-  const { status, error, refetch, logout } = useSession();
+  const { status, error, refetch, logout, me } = useSession();
   const errorMessage = useApiErrorMessage();
 
   let content: React.ReactNode = children;
@@ -59,7 +60,18 @@ function ShellBody({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
         <main id="main" className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto w-full max-w-7xl">{content}</div>
+          <div className="mx-auto w-full max-w-7xl">
+            {/* Politique serveur : la 2FA est exigée pour les permissions sensibles de cet utilisateur. */}
+            {status === "authenticated" && me?.two_factor_required && (
+              <Alert variant="warning" title={t("twoFactorRequiredTitle")} className="mb-6">
+                <p>{t("twoFactorRequiredBody")}</p>
+                <Link href="/settings#security" className="mt-2 inline-block font-medium text-primary underline-offset-4 hover:underline">
+                  {t("twoFactorRequiredAction")}
+                </Link>
+              </Alert>
+            )}
+            {content}
+          </div>
         </main>
       </div>
     </div>

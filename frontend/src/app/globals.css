@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DESIGN SYSTEM : tokens. Valeurs HSL « H S% L% » (sans hsl()) pour permettre
+   l'opacité Tailwind (bg-primary/10). Un seul endroit pour la marque et les thèmes.
+   Contrastes visés : WCAG AA (texte >= 4.5:1).
+   ========================================================================== */
+@layer base {
+  :root {
+    --background: 210 25% 97%;
+    --foreground: 222 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 12%;
+
+    --primary: 231 62% 46%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 93%;
+    --secondary-foreground: 222 30% 18%;
+    --muted: 220 16% 95%;
+    --muted-foreground: 220 9% 38%;
+    --accent: 231 60% 96%;
+    --accent-foreground: 231 62% 34%;
+
+    --destructive: 0 72% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 62% 28%;
+    --success-foreground: 0 0% 100%;
+    --warning: 30 92% 28%;
+    --warning-foreground: 0 0% 100%;
+    --info: 205 80% 34%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 14% 88%;
+    --input: 220 14% 80%;
+    --ring: 231 62% 46%;
+    --radius: 0.625rem;
+    --shadow: 222 30% 12%;
+
+    /* Barre latérale : sombre dans les deux thèmes (repère de marque). */
+    --sidebar: 224 40% 11%;
+    --sidebar-foreground: 220 20% 92%;
+    --sidebar-muted: 220 14% 66%;
+    --sidebar-accent: 224 30% 20%;
+    --sidebar-border: 224 30% 19%;
+  }
+
+  .dark {
+    --background: 224 32% 8%;
+    --foreground: 220 20% 94%;
+    --card: 224 28% 11%;
+    --card-foreground: 220 20% 94%;
+    --popover: 224 28% 12%;
+    --popover-foreground: 220 20% 94%;
+
+    --primary: 231 78% 68%;
+    --primary-foreground: 224 40% 8%;
+    --secondary: 224 22% 18%;
+    --secondary-foreground: 220 20% 92%;
+    --muted: 224 22% 16%;
+    --muted-foreground: 220 12% 68%;
+    --accent: 231 40% 20%;
+    --accent-foreground: 231 80% 86%;
+
+    --destructive: 0 80% 66%;
+    --destructive-foreground: 224 40% 8%;
+    --success: 152 55% 52%;
+    --success-foreground: 224 40% 8%;
+    --warning: 38 92% 58%;
+    --warning-foreground: 224 40% 8%;
+    --info: 205 85% 62%;
+    --info-foreground: 224 40% 8%;
+
+    --border: 224 20% 20%;
+    --input: 224 18% 28%;
+    --ring: 231 78% 68%;
+    --shadow: 0 0% 0%;
+
+    --sidebar: 224 40% 6%;
+    --sidebar-foreground: 220 20% 92%;
+    --sidebar-muted: 220 12% 62%;
+    --sidebar-accent: 224 28% 15%;
+    --sidebar-border: 224 28% 14%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Focus visible cohérent et accessible partout. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "common": {
+    "appName": "SIRH",
+    "save": "Save",
+    "cancel": "Cancel",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "close": "Close",
+    "search": "Search",
+    "status": "Status",
+    "actions": "Actions",
+    "copy": "Copy",
+    "copied": "Copied to clipboard",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "open": "Open menu",
+    "close": "Close menu",
+    "groups": {
+      "general": "General",
+      "organization": "Organization",
+      "hr": "Human resources",
+      "administration": "Administration"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "company": "Company",
+      "employees": "Employees",
+      "contracts": "Contracts",
+      "leaves": "Leave",
+      "attendance": "Attendance",
+      "payroll": "Payroll",
+      "workflows": "Workflows",
+      "users": "Users",
+      "roles": "Roles and permissions",
+      "audit": "Audit log",
+      "settings": "Settings"
+    }
+  },
+  "shell": {
+    "loading": "Loading",
+    "loadError": "Could not load your session",
+    "retry": "Retry",
+    "noCompanyTitle": "No accessible company",
+    "noCompanyBody": "Your account is not linked to any active company. Contact an administrator.",
+    "signOut": "Sign out",
+    "skipToContent": "Skip to content",
+    "switchCompany": "Switch company",
+    "companies": "Your companies",
+    "current": "Active",
+    "userMenu": "User menu",
+    "settings": "Settings",
+    "forbiddenTitle": "Access denied",
+    "forbiddenBody": "You do not have permission to view this page. If you think this is a mistake, contact an administrator."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "emailInvalid": "Invalid email address.",
+    "tooLong": "Text is too long.",
+    "passwordMin": "At least 12 characters.",
+    "passwordMismatch": "Passwords do not match.",
+    "countryCode": "2-letter country code (e.g. MG)."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "server": "The server hit an error. Please try again shortly.",
+    "network_error": "Cannot reach the server. Check your network.",
+    "not_authenticated": "Your session has expired. Please sign in again.",
+    "permission_denied": "You do not have permission to perform this action.",
+    "tenant_required": "No active company selected.",
+    "tenant_forbidden": "You no longer have access to this company.",
+    "auth_invalid_credentials": "Invalid credentials.",
+    "auth_account_locked": "Account temporarily locked after too many failures. Try again later.",
+    "auth_2fa_invalid": "Invalid verification code.",
+    "auth_2fa_already_enabled": "Two-factor authentication is already enabled.",
+    "auth_2fa_no_setup": "No setup in progress: start again.",
+    "auth_2fa_not_enabled": "Two-factor authentication is not enabled.",
+    "token_invalid": "This link is invalid or has expired.",
+    "validation_error": "Some data is invalid.",
+    "access_escalation": "You can only grant permissions that you hold yourself.",
+    "access_self": "You cannot change your own access.",
+    "access_forbidden": "Operation not allowed.",
+    "role_system": "A system role cannot be modified or deleted.",
+    "role_in_use": "This role is still assigned to users.",
+    "role_name_taken": "This role name already exists.",
+    "role_unknown_permission": "A requested permission does not exist.",
+    "role_not_found": "Role not found.",
+    "membership_exists": "This user already has this access.",
+    "membership_bad_transition": "This status change is not possible.",
+    "establishment_code_taken": "This establishment code already exists.",
+    "throttled": "Too many attempts. Please wait a moment.",
+    "not_found": "Item not found."
+  },
+  "auth": {
+    "brand": {
+      "headline": "Run your human resources, securely.",
+      "body": "A multi-company, multi-country platform to manage your teams, contracts and payroll.",
+      "footer": "Access restricted to authorized users."
+    },
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Sign in to your workspace.",
+      "email": "Email address",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "challengeExpired": "Verification expired. Enter your credentials again."
+    },
+    "twoFactor": {
+      "title": "Two-step verification",
+      "subtitle": "Enter the code from your authenticator app.",
+      "code": "Verification code",
+      "hint": "You can also use a recovery code.",
+      "submit": "Verify",
+      "back": "Back"
+    },
+    "forgot": {
+      "title": "Forgot your password",
+      "subtitle": "Enter your email to receive a reset link.",
+      "submit": "Send link",
+      "back": "Back to sign in",
+      "sentTitle": "Request recorded",
+      "sentBody": "If an account exists for this address, an email has just been sent. The link is valid for one hour."
+    },
+    "reset": {
+      "title": "New password",
+      "subtitle": "Choose a new password.",
+      "submit": "Save password",
+      "doneTitle": "Password changed",
+      "doneBody": "Your open sessions were closed. Sign in with your new password."
+    },
+    "activate": {
+      "title": "Activate your account",
+      "subtitle": "Set your password to access your workspace.",
+      "submit": "Activate my account",
+      "doneTitle": "Account activated",
+      "doneBody": "You can now sign in."
+    },
+    "setPassword": {
+      "password": "Password",
+      "confirm": "Confirm password",
+      "hint": "At least {min} characters; avoid common passwords.",
+      "missingToken": "Incomplete link: open the link you received by email.",
+      "toLogin": "Go to sign in"
+    }
+  },
+  "table": {
+    "loadError": "Could not load the data",
+    "retry": "Retry",
+    "empty": "No results.",
+    "range": "{from}–{to} of {total}",
+    "rowsPerPage": "Rows per page",
+    "page": "Page {page} of {pages}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "dashboard": {
+    "welcome": "Hello {name}",
+    "subtitle": "Overview of {company}.",
+    "kpi": {
+      "establishments": "Establishments",
+      "activeMembers": "Active users"
+    },
+    "recent": {
+      "title": "Recent activity",
+      "description": "Latest operations recorded in the audit log.",
+      "empty": "No activity recorded."
+    },
+    "roadmap": {
+      "title": "Upcoming modules",
+      "description": "These modules will be enabled as development phases are delivered.",
+      "phase": "Phase {phase}"
+    }
+  },
+  "company": {
+    "title": "Company",
+    "subtitle": "Details of the active company and its establishments.",
+    "legalName": "Legal name",
+    "registration": "Registration number",
+    "country": "Country",
+    "currency": "Payroll currency",
+    "language": "Default language",
+    "timezone": "Time zone",
+    "status": { "active": "Active", "suspended": "Suspended", "archived": "Archived" },
+    "establishments": {
+      "title": "Establishments",
+      "new": "New establishment",
+      "newDescription": "An establishment is a company site. Country and time zone are inherited from the company when left empty.",
+      "created": "Establishment created.",
+      "code": "Code",
+      "name": "Name",
+      "city": "City",
+      "country": "Country",
+      "address": "Address",
+      "timezone": "Time zone",
+      "inheritHint": "Leave empty to inherit from the company.",
+      "inherited": "Inherited",
+      "searchPlaceholder": "Search a code or name",
+      "allStatuses": "All statuses",
+      "status": { "active": "Active", "closed": "Closed" }
+    }
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Manage access to the active company.",
+    "email": "Email",
+    "role": "Role",
+    "scope": "Scope",
+    "scopes": {
+      "company": "Whole company",
+      "establishment": "Establishment",
+      "department": "Department",
+      "subordinates": "Team (subordinates)",
+      "self": "Self"
+    },
+    "statuses": { "invited": "Invited", "active": "Active", "suspended": "Suspended", "revoked": "Revoked" },
+    "allStatuses": "All statuses",
+    "updated": "Access updated.",
+    "actions": { "suspend": "Suspend", "reactivate": "Reactivate", "revoke": "Revoke" },
+    "confirm": {
+      "suspended": { "title": "Suspend this access?", "body": "{email} will not be able to access the company while suspended." },
+      "active": { "title": "Reactivate this access?", "body": "{email} will regain access to the company." },
+      "revoked": { "title": "Revoke this access?", "body": "{email}'s access will be permanently removed. This cannot be undone." }
+    },
+    "invite": {
+      "title": "Invite a user",
+      "description": "An email with an activation link will be sent. An already active user gets access immediately.",
+      "chooseRole": "Choose a role",
+      "scopeHint": "Per-establishment or per-department scopes arrive with the Organization module.",
+      "submit": "Send invitation",
+      "sentInvited": "Invitation sent to {email}.",
+      "sentActive": "Access granted to {email}."
+    }
+  },
+  "roles": {
+    "title": "Roles and permissions",
+    "subtitle": "Define what each role can do in the company.",
+    "new": "New role",
+    "edit": "Edit role",
+    "name": "Role name",
+    "permissions": "Permissions",
+    "system": "System",
+    "permissionCount": "{count, plural, =0 {No permissions} one {# permission} other {# permissions}}",
+    "noPermissions": "This role grants no access to administration features.",
+    "created": "Role created.",
+    "updated": "Role updated.",
+    "deleted": "Role deleted.",
+    "loadError": "Could not load roles",
+    "deleteTitle": "Delete this role?",
+    "deleteBody": "The role “{name}” will be deleted. It must not be assigned to anyone.",
+    "dialogDescription": "Tick the permissions granted by this role.",
+    "escalationHint": "You can only grant permissions that you hold yourself."
+  },
+  "audit": {
+    "title": "Audit log",
+    "subtitle": "Immutable history of the company's operations.",
+    "date": "Date",
+    "action": "Action",
+    "object": "Object",
+    "actor": "Author",
+    "system": "System",
+    "ip": "IP address",
+    "details": "Details",
+    "actionPlaceholder": "Filter by action (e.g. role.created)",
+    "from": "From",
+    "to": "To",
+    "requestId": "Request",
+    "noChanges": "No details recorded."
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Your profile, preferences and account security.",
+    "profile": {
+      "title": "Profile",
+      "description": "Your account information.",
+      "email": "Email",
+      "name": "Name"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "description": "Interface display.",
+      "language": "Interface language"
+    },
+    "twoFactor": {
+      "title": "Two-factor authentication",
+      "description": "Protect your account with a one-time code generated by an authenticator app.",
+      "on": "Enabled",
+      "off": "Disabled",
+      "enable": "Enable two-factor authentication",
+      "disable": "Disable",
+      "scan": "Scan this QR code with your authenticator app, then enter the code it shows.",
+      "qrLabel": "Setup QR code",
+      "manualKey": "Or enter this key manually:",
+      "code": "6-digit code",
+      "activate": "Confirm and enable",
+      "recoveryTitle": "Keep your recovery codes",
+      "recoveryBody": "Each code works once if you lose your app. They will not be shown again.",
+      "savedCodes": "I have saved my codes",
+      "copyFailed": "Copy failed: write the codes down manually.",
+      "disabled": "Two-factor authentication disabled.",
+      "disableTitle": "Disable two-factor authentication?",
+      "disableBody": "To confirm, enter your password and a verification code.",
+      "password": "Password"
+    }
+  },
+  "planned": {
+    "title": "Module under design",
+    "body": "This module will be available in phase {phase}. It is not connected to the backend yet."
+  }
+}

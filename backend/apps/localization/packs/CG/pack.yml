@@ -1,0 +1,19 @@
+# Pack pays CG - SQUELETTE. Aucune valeur legale saisie.
+country: CG            # ISO 3166-1 alpha-2
+target_language_group: fr
+status: draft          # draft -> sourced -> validated
+payroll_status: non_disponible
+valid_from: null
+labor_law:             # duree legale, essai, preavis, conges : a renseigner AVEC source
+  source_url: null
+  values: {}
+payroll_rules:         # cotisations, baremes, plafonds : a renseigner AVEC source
+  source_url: null
+  contributions: []
+  tax_brackets: []
+  ceilings: []
+public_holidays:
+  origin: null         # ex: bibliotheque 'holidays' (suggestion, a valider)
+  validated: false
+reviewed_by: null
+reviewed_at: null

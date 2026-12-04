@@ -1,0 +1,103 @@
+# Pipeline SIRH. Les contrôles de sécurité BLOQUENT la fusion (pas de « allow_failure » sauf mention).
+# Épinglez les images par digest (sha256) en production pour une chaîne d'approvisionnement vérifiable.
+stages: [lint, test, security, build]
+
+default:
+  interruptible: true
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  DJANGO_SETTINGS_MODULE: config.settings.test
+
+# ---------------------------------------------------------------- Lint / qualité
+backend:lint:
+  stage: lint
+  image: python:3.12-slim
+  script:
+    - cd backend
+    - pip install -q -r requirements/dev.txt -c requirements/constraints.txt ruff
+    - ruff check apps config
+
+frontend:lint:
+  stage: lint
+  image: node:22-alpine
+  script:
+    - cd frontend
+    - npm ci --no-audit --no-fund
+    - npm run typecheck   # inclut le contrôle de conformité du contrat OpenAPI
+    - npm run lint
+
+dockerfile:lint:
+  stage: lint
+  image: hadolint/hadolint:latest-debian
+  script:
+    - hadolint backend/Dockerfile frontend/Dockerfile
+
+# ---------------------------------------------------------------- Tests
+backend:test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - apt-get update -qq && apt-get install -y -qq gcc pkg-config default-libmysqlclient-dev >/dev/null
+    - cd backend
+    - pip install -q -r requirements/dev.txt -c requirements/constraints.txt
+    - python manage.py makemigrations --check --dry-run          # pas de migration oubliée
+    - python manage.py spectacular --file /dev/null --fail-on-warn # schéma OpenAPI sans avertissement
+    - python -m pytest -q                                          # inclut isolation tenant et tests de sécurité
+
+frontend:test:
+  stage: test
+  image: node:22-alpine
+  script:
+    - cd frontend
+    - npm ci --no-audit --no-fund
+    - npm test
+
+# ---------------------------------------------------------------- Sécurité (SAST, SCA, secrets, conteneurs)
+secrets:scan:
+  stage: security
+  image: { name: zricethezav/gitleaks:latest, entrypoint: [""] }
+  script:
+    - gitleaks detect --source . --no-banner --redact --exit-code 1
+
+backend:sast:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install -q bandit
+    - bandit -r backend/apps backend/config -x '*/tests/*' -ll   # moyen et élevé bloquent
+
+backend:sca:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - apt-get update -qq && apt-get install -y -qq gcc pkg-config default-libmysqlclient-dev >/dev/null
+    - pip install -q pip-audit
+    - pip-audit -r backend/requirements/base.txt -c backend/requirements/constraints.txt --strict
+
+frontend:sca:
+  stage: security
+  image: node:22-alpine
+  script:
+    - cd frontend
+    - npm ci --no-audit --no-fund
+    # Dépendances de PRODUCTION : bloquant dès « high ». Le dev (vitest) est suivi à part : voir docs/security-audit.md.
+    - npm audit --omit=dev --audit-level=high
+
+# ---------------------------------------------------------------- Build + analyse d'images
+.image-build:
+  stage: build
+  image: docker:27
+  services: [docker:27-dind]
+
+backend:image:
+  extends: .image-build
+  script:
+    - docker build -t sirh-backend:$CI_COMMIT_SHORT_SHA backend
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed sirh-backend:$CI_COMMIT_SHORT_SHA
+
+frontend:image:
+  extends: .image-build
+  script:
+    - docker build -t sirh-frontend:$CI_COMMIT_SHORT_SHA frontend
+    - docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed sirh-frontend:$CI_COMMIT_SHORT_SHA

@@ -1,0 +1,46 @@
+# ============================================================================================
+#  PACK FICTIF « ZZ » : EXEMPLE POUR TESTER LE MOTEUR DE PAIE. AUCUNE VALEUR N'EST LÉGALE.
+#  Pays ZZ et devise XTS sont des codes ISO réservés (usage libre / tests) : ils ne désignent
+#  aucune juridiction. Tous les taux, plafonds, barèmes et multiplicateurs ci-dessous sont
+#  INVENTÉS. Ce pack ne peut jamais être validé (contrainte en base) ni servir à une paie
+#  officielle ; il alimente uniquement les simulations et les tests.
+# ============================================================================================
+country: ZZ
+fictional: true
+version: 1
+valid_from: 2026-01-01
+currency: XTS
+status: draft          # le fichier ne peut produire que draft/sourced ; « validated » = relecture humaine
+payroll_status: draft
+labor_law:
+  source_url: null
+  values: {}
+payroll_parameters:
+  currency_decimals: 2
+  period_unit: month
+  max_deduction_ratio: null     # pas de plafond de retenue défini (FICTIF)
+  category_treatment:           # FICTIF : tout est cotisable et imposable
+    base_salary:     {contributions: true, tax: true}
+    bonus:           {contributions: true, tax: true}
+    allowance:       {contributions: true, tax: true}
+    benefit_in_kind: {contributions: true, tax: true}
+    overtime:        {contributions: true, tax: true}
+  overtime_tiers:               # FICTIF
+    T1: "1.25"
+    T2: "1.50"
+payroll_rules:
+  source_url: "FICTIF : aucune source, valeurs inventées"
+  ceilings:
+    - {code: FIC_CEIL, amount: "800", period_unit: month, source_ref: "FICTIF"}
+  contributions:
+    - {code: FIC_PENSION_EE, label: "Cotisation fictive salarié", payer: employee, rate: "0.05", base_code: gross, ceiling_code: FIC_CEIL, deductible_from_tax: true, source_ref: "FICTIF"}
+    - {code: FIC_PENSION_ER, label: "Cotisation fictive employeur", payer: employer, rate: "0.08", base_code: gross, ceiling_code: FIC_CEIL, deductible_from_tax: false, source_ref: "FICTIF"}
+  tax_brackets:
+    - {tax_code: FIC_TAX, lower_bound: "0",    upper_bound: "500",  rate: "0",    fixed_amount: "0", period_unit: month, source_ref: "FICTIF"}
+    - {tax_code: FIC_TAX, lower_bound: "500",  upper_bound: "1500", rate: "0.10", fixed_amount: "0", period_unit: month, source_ref: "FICTIF"}
+    - {tax_code: FIC_TAX, lower_bound: "1500", upper_bound: null,   rate: "0.20", fixed_amount: "0", period_unit: month, source_ref: "FICTIF"}
+public_holidays:
+  origin: null
+  validated: false
+reviewed_by: null
+reviewed_at: null

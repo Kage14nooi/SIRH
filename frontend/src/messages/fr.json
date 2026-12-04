@@ -1,0 +1,317 @@
+{
+  "common": {
+    "appName": "SIRH",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "close": "Fermer",
+    "search": "Rechercher",
+    "status": "Statut",
+    "actions": "Actions",
+    "copy": "Copier",
+    "copied": "Copié dans le presse-papiers",
+    "language": "Langue",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système"
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "open": "Ouvrir le menu",
+    "close": "Fermer le menu",
+    "groups": {
+      "general": "Général",
+      "organization": "Organisation",
+      "hr": "Ressources humaines",
+      "administration": "Administration"
+    },
+    "items": {
+      "dashboard": "Tableau de bord",
+      "company": "Entreprise",
+      "employees": "Employés",
+      "contracts": "Contrats",
+      "leaves": "Congés",
+      "attendance": "Présences",
+      "payroll": "Paie",
+      "workflows": "Workflows",
+      "users": "Utilisateurs",
+      "roles": "Rôles et permissions",
+      "audit": "Journal d'audit",
+      "settings": "Paramètres"
+    }
+  },
+  "shell": {
+    "loading": "Chargement",
+    "loadError": "Impossible de charger votre session",
+    "retry": "Réessayer",
+    "noCompanyTitle": "Aucune entreprise accessible",
+    "noCompanyBody": "Votre compte n'est rattaché à aucune entreprise active. Contactez un administrateur.",
+    "signOut": "Se déconnecter",
+    "skipToContent": "Aller au contenu",
+    "switchCompany": "Changer d'entreprise",
+    "companies": "Vos entreprises",
+    "current": "Active",
+    "userMenu": "Menu utilisateur",
+    "settings": "Paramètres",
+    "forbiddenTitle": "Accès non autorisé",
+    "forbiddenBody": "Vous n'avez pas la permission de consulter cette page. Si vous pensez que c'est une erreur, contactez un administrateur."
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "emailInvalid": "Adresse e-mail invalide.",
+    "tooLong": "Texte trop long.",
+    "passwordMin": "12 caractères minimum.",
+    "passwordMismatch": "Les mots de passe ne correspondent pas.",
+    "countryCode": "Code pays sur 2 lettres (ex. MG)."
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Réessayez.",
+    "server": "Le serveur a rencontré une erreur. Réessayez dans un instant.",
+    "network_error": "Connexion au serveur impossible. Vérifiez votre réseau.",
+    "not_authenticated": "Votre session a expiré. Reconnectez-vous.",
+    "permission_denied": "Vous n'avez pas la permission d'effectuer cette action.",
+    "tenant_required": "Aucune entreprise active sélectionnée.",
+    "tenant_forbidden": "Vous n'avez plus accès à cette entreprise.",
+    "auth_invalid_credentials": "Identifiants invalides.",
+    "auth_account_locked": "Compte temporairement verrouillé après trop d'échecs. Réessayez plus tard.",
+    "auth_2fa_invalid": "Code de vérification invalide.",
+    "auth_2fa_already_enabled": "La double authentification est déjà activée.",
+    "auth_2fa_no_setup": "Aucune activation en cours : recommencez.",
+    "auth_2fa_not_enabled": "La double authentification n'est pas activée.",
+    "token_invalid": "Ce lien est invalide ou a expiré.",
+    "validation_error": "Certaines données sont invalides.",
+    "access_escalation": "Vous ne pouvez accorder que des permissions que vous détenez vous-même.",
+    "access_self": "Vous ne pouvez pas modifier votre propre accès.",
+    "access_forbidden": "Opération non autorisée.",
+    "role_system": "Un rôle système ne peut pas être modifié ni supprimé.",
+    "role_in_use": "Ce rôle est encore attribué à des utilisateurs.",
+    "role_name_taken": "Ce nom de rôle existe déjà.",
+    "role_unknown_permission": "Une permission demandée n'existe pas.",
+    "role_not_found": "Rôle introuvable.",
+    "membership_exists": "Cet utilisateur a déjà cet accès.",
+    "membership_bad_transition": "Ce changement de statut n'est pas possible.",
+    "establishment_code_taken": "Ce code d'établissement existe déjà.",
+    "throttled": "Trop de tentatives. Patientez un instant.",
+    "not_found": "Élément introuvable."
+  },
+  "auth": {
+    "brand": {
+      "headline": "Pilotez vos ressources humaines, en toute sécurité.",
+      "body": "Une plateforme multi-entreprises et multi-pays pour gérer vos équipes, vos contrats et votre paie.",
+      "footer": "Accès réservé aux utilisateurs autorisés."
+    },
+    "login": {
+      "title": "Connexion",
+      "subtitle": "Connectez-vous à votre espace.",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "challengeExpired": "La vérification a expiré. Saisissez de nouveau vos identifiants."
+    },
+    "twoFactor": {
+      "title": "Vérification en deux étapes",
+      "subtitle": "Saisissez le code de votre application d'authentification.",
+      "code": "Code de vérification",
+      "hint": "Vous pouvez aussi utiliser un code de secours.",
+      "submit": "Vérifier",
+      "back": "Retour"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié",
+      "subtitle": "Indiquez votre e-mail pour recevoir un lien de réinitialisation.",
+      "submit": "Envoyer le lien",
+      "back": "Retour à la connexion",
+      "sentTitle": "Demande enregistrée",
+      "sentBody": "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. Le lien est valable une heure."
+    },
+    "reset": {
+      "title": "Nouveau mot de passe",
+      "subtitle": "Choisissez un nouveau mot de passe.",
+      "submit": "Enregistrer le mot de passe",
+      "doneTitle": "Mot de passe modifié",
+      "doneBody": "Vos sessions ouvertes ont été fermées. Connectez-vous avec le nouveau mot de passe."
+    },
+    "activate": {
+      "title": "Activer votre compte",
+      "subtitle": "Définissez votre mot de passe pour accéder à votre espace.",
+      "submit": "Activer mon compte",
+      "doneTitle": "Compte activé",
+      "doneBody": "Vous pouvez maintenant vous connecter."
+    },
+    "setPassword": {
+      "password": "Mot de passe",
+      "confirm": "Confirmer le mot de passe",
+      "hint": "{min} caractères minimum, évitez les mots de passe courants.",
+      "missingToken": "Lien incomplet : ouvrez le lien reçu par e-mail.",
+      "toLogin": "Aller à la connexion"
+    }
+  },
+  "table": {
+    "loadError": "Impossible de charger les données",
+    "retry": "Réessayer",
+    "empty": "Aucun résultat.",
+    "range": "{from}–{to} sur {total}",
+    "rowsPerPage": "Lignes par page",
+    "page": "Page {page} sur {pages}",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "dashboard": {
+    "welcome": "Bonjour {name}",
+    "subtitle": "Vue d'ensemble de {company}.",
+    "kpi": {
+      "establishments": "Établissements",
+      "activeMembers": "Utilisateurs actifs"
+    },
+    "recent": {
+      "title": "Activité récente",
+      "description": "Dernières opérations enregistrées dans le journal d'audit.",
+      "empty": "Aucune activité enregistrée."
+    },
+    "roadmap": {
+      "title": "Modules à venir",
+      "description": "Ces modules seront activés au fil des phases de développement.",
+      "phase": "Phase {phase}"
+    }
+  },
+  "company": {
+    "title": "Entreprise",
+    "subtitle": "Informations de l'entreprise active et de ses établissements.",
+    "legalName": "Raison sociale",
+    "registration": "Immatriculation",
+    "country": "Pays",
+    "currency": "Devise de paie",
+    "language": "Langue par défaut",
+    "timezone": "Fuseau horaire",
+    "status": { "active": "Active", "suspended": "Suspendue", "archived": "Archivée" },
+    "establishments": {
+      "title": "Établissements",
+      "new": "Nouvel établissement",
+      "newDescription": "Un établissement est un site de l'entreprise. Le pays et le fuseau sont hérités de l'entreprise s'ils sont vides.",
+      "created": "Établissement créé.",
+      "code": "Code",
+      "name": "Nom",
+      "city": "Ville",
+      "country": "Pays",
+      "address": "Adresse",
+      "timezone": "Fuseau horaire",
+      "inheritHint": "Laisser vide pour hériter de l'entreprise.",
+      "inherited": "Hérité",
+      "searchPlaceholder": "Rechercher un code ou un nom",
+      "allStatuses": "Tous les statuts",
+      "status": { "active": "Actif", "closed": "Fermé" }
+    }
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "subtitle": "Gérez les accès à l'entreprise active.",
+    "email": "E-mail",
+    "role": "Rôle",
+    "scope": "Périmètre",
+    "scopes": {
+      "company": "Toute l'entreprise",
+      "establishment": "Établissement",
+      "department": "Département",
+      "subordinates": "Équipe (subordonnés)",
+      "self": "Soi-même"
+    },
+    "statuses": { "invited": "Invité", "active": "Actif", "suspended": "Suspendu", "revoked": "Révoqué" },
+    "allStatuses": "Tous les statuts",
+    "updated": "Accès mis à jour.",
+    "actions": { "suspend": "Suspendre", "reactivate": "Réactiver", "revoke": "Révoquer" },
+    "confirm": {
+      "suspended": { "title": "Suspendre cet accès ?", "body": "{email} ne pourra plus accéder à l'entreprise tant que l'accès est suspendu." },
+      "active": { "title": "Réactiver cet accès ?", "body": "{email} retrouvera son accès à l'entreprise." },
+      "revoked": { "title": "Révoquer cet accès ?", "body": "L'accès de {email} sera définitivement retiré. Cette action est irréversible." }
+    },
+    "invite": {
+      "title": "Inviter un utilisateur",
+      "description": "Un e-mail contenant un lien d'activation sera envoyé. Un utilisateur déjà actif reçoit l'accès immédiatement.",
+      "chooseRole": "Choisir un rôle",
+      "scopeHint": "Les périmètres par établissement ou département arrivent avec le module Organisation.",
+      "submit": "Envoyer l'invitation",
+      "sentInvited": "Invitation envoyée à {email}.",
+      "sentActive": "Accès accordé à {email}."
+    }
+  },
+  "roles": {
+    "title": "Rôles et permissions",
+    "subtitle": "Définissez ce que chaque rôle peut faire dans l'entreprise.",
+    "new": "Nouveau rôle",
+    "edit": "Modifier le rôle",
+    "name": "Nom du rôle",
+    "permissions": "Permissions",
+    "system": "Système",
+    "permissionCount": "{count, plural, =0 {Aucune permission} one {# permission} other {# permissions}}",
+    "noPermissions": "Ce rôle ne donne aucun accès aux fonctions d'administration.",
+    "created": "Rôle créé.",
+    "updated": "Rôle mis à jour.",
+    "deleted": "Rôle supprimé.",
+    "loadError": "Impossible de charger les rôles",
+    "deleteTitle": "Supprimer ce rôle ?",
+    "deleteBody": "Le rôle « {name} » sera supprimé. Il doit n'être attribué à personne.",
+    "dialogDescription": "Cochez les permissions accordées par ce rôle.",
+    "escalationHint": "Vous ne pouvez accorder que les permissions que vous détenez vous-même."
+  },
+  "audit": {
+    "title": "Journal d'audit",
+    "subtitle": "Historique immuable des opérations de l'entreprise.",
+    "date": "Date",
+    "action": "Action",
+    "object": "Objet",
+    "actor": "Auteur",
+    "system": "Système",
+    "ip": "Adresse IP",
+    "details": "Détails",
+    "actionPlaceholder": "Filtrer par action (ex. role.created)",
+    "from": "Du",
+    "to": "Au",
+    "requestId": "Requête",
+    "noChanges": "Aucun détail enregistré."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "subtitle": "Votre profil, vos préférences et la sécurité de votre compte.",
+    "profile": {
+      "title": "Profil",
+      "description": "Informations de votre compte.",
+      "email": "E-mail",
+      "name": "Nom"
+    },
+    "preferences": {
+      "title": "Préférences",
+      "description": "Affichage de l'interface.",
+      "language": "Langue de l'interface"
+    },
+    "twoFactor": {
+      "title": "Double authentification",
+      "description": "Protégez votre compte avec un code à usage unique généré par une application d'authentification.",
+      "on": "Activée",
+      "off": "Désactivée",
+      "enable": "Activer la double authentification",
+      "disable": "Désactiver",
+      "scan": "Scannez ce QR code avec votre application d'authentification, puis saisissez le code affiché.",
+      "qrLabel": "QR code de configuration",
+      "manualKey": "Ou saisissez cette clé manuellement :",
+      "code": "Code à 6 chiffres",
+      "activate": "Confirmer et activer",
+      "recoveryTitle": "Conservez vos codes de secours",
+      "recoveryBody": "Chaque code ne sert qu'une fois si vous perdez votre application. Ils ne seront plus affichés.",
+      "savedCodes": "J'ai conservé mes codes",
+      "copyFailed": "Copie impossible : notez les codes manuellement.",
+      "disabled": "Double authentification désactivée.",
+      "disableTitle": "Désactiver la double authentification ?",
+      "disableBody": "Pour confirmer, saisissez votre mot de passe et un code de vérification.",
+      "password": "Mot de passe"
+    }
+  },
+  "planned": {
+    "title": "Module en cours de conception",
+    "body": "Ce module sera disponible en phase {phase}. Il n'est pas encore relié au backend."
+  }
+}

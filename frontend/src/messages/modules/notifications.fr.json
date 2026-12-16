@@ -1,0 +1,21 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "open": "Ouvrir les notifications",
+    "openWithCount": "Ouvrir les notifications ({count} non lues)",
+    "markAllRead": "Tout marquer comme lu",
+    "empty": "Aucune notification.",
+    "requestLeave": "de congé",
+    "requestGeneric": "de validation",
+    "kinds": {
+      "workflow_task_assigned": "Une demande {request} attend votre décision.",
+      "workflow_approved": "Votre demande {request} a été approuvée.",
+      "workflow_rejected": "Votre demande {request} a été rejetée.",
+      "generic": "Nouvelle notification.",
+      "workflow_task_reminder": "Rappel : une demande {request} attend toujours votre décision.",
+      "workflow_task_escalated": "Une demande {request} en retard vous a été transmise.",
+      "workflow_delegation_created": "Une délégation d'approbation vous concerne ({from} → {to}).",
+      "workflow_delegation_revoked": "Une délégation d'approbation vous concernant a été révoquée."
+    }
+  }
+}

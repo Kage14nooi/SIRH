@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useSession } from "@/features/auth/session";
 import { initials } from "@/lib/utils";
+import { NotificationBell } from "@/features/notifications/components/notification-bell";
 import { MobileNav } from "./mobile-nav";
 
 function CompanySwitcher() {
@@ -94,6 +95,7 @@ export function Topbar() {
       <MobileNav />
       <CompanySwitcher />
       <div className="ml-auto flex items-center gap-1">
+        <NotificationBell />
         <ThemeToggle />
         <UserMenu />
       </div>

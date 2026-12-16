@@ -20,4 +20,4 @@ Backend : Python, Django, DRF, MySQL, Redis, Celery. Frontend : Next.js, React, 
 - Ne pas passer à la phase suivante sans vérifier la cohérence de la précédente.
 
 ## Phases
-0 squelette (fait) · 1 core/tenants/accounts/audit (fait, hors décisions de politique : voir `docs/phase1-core-tenants-accounts-audit.md`) · 2 organization/employees/contracts · 3 workflows/leaves/notifications · 4 attendance · 5 localization+payroll (noyau livré avant les phases 2 à 4 : voir `docs/payroll-engine.md`) · 6 recruitment/training/reporting.
+0 squelette (fait) · 1 core/tenants/accounts/audit (fait, hors décisions de politique : voir `docs/phase1-core-tenants-accounts-audit.md`) · 2 organization/employees/contracts (fait côté backend et interface de base ; voir `docs/phase2-organization-employees-contracts.md`) · 3 workflows/leaves/notifications (fait, backend et interface : voir `docs/phase3-workflows.md`, `docs/phase3-leaves.md`, `docs/phase3-notifications.md`, `docs/frontend.md`) · 4 attendance · 5 localization+payroll (noyau livré avant les phases 2 à 4 : voir `docs/payroll-engine.md`) · 6 recruitment/training/reporting.

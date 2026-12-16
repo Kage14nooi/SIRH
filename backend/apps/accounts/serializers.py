@@ -55,12 +55,13 @@ class RoleWriteSerializer(serializers.Serializer):
 
 class MembershipSerializer(serializers.ModelSerializer):
     user_email = serializers.EmailField(source="user.email", read_only=True)
+    user_public_id = serializers.UUIDField(source="user.public_id", read_only=True)
     role_name = serializers.CharField(source="role.name", read_only=True)
     role_id = serializers.IntegerField(read_only=True)
 
     class Meta:
         model = Membership
-        fields = ["id", "user_email", "role_id", "role_name", "scope_type", "status"]
+        fields = ["id", "user_email", "user_public_id", "role_id", "role_name", "scope_type", "status"]
         read_only_fields = fields
 
 

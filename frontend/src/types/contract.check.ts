@@ -14,3 +14,17 @@ export const permission = (x: S["Permission"]): PermissionInfo => x;
 export const audit = (x: S["AuditLog"]): AuditEntry => x;
 export const membership = (x: S["Membership"]): Membership => x;
 export const session = (x: S["Session"]): SessionInfo => x;
+
+// Phase 3 : congés, workflows, notifications.
+import type {
+  AppNotification, LeaveBalance, LeaveRequest, LeaveType, WorkflowDefinition, WorkflowDelegation, WorkflowInstance, WorkflowTask,
+} from "./domain";
+
+export const leaveType = (x: S["LeaveType"]): LeaveType => x;
+export const leaveRequest = (x: S["LeaveRequest"]): LeaveRequest => x;
+export const leaveBalance = (x: S["Balance"]): LeaveBalance => x;
+export const workflowInstance = (x: S["Instance"]): WorkflowInstance => x;
+export const workflowTask = (x: S["Task"]): WorkflowTask => x;
+export const workflowDefinition = (x: S["Definition"]): WorkflowDefinition => x;
+export const workflowDelegation = (x: S["Delegation"]): WorkflowDelegation => x;
+export const notification = (x: S["Notification"]): AppNotification => x;

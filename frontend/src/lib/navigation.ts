@@ -6,6 +6,7 @@ import {
   GitBranch,
   History,
   LayoutDashboard,
+  Network,
   Settings,
   ShieldCheck,
   UserCog,
@@ -18,7 +19,7 @@ import { can, PERM, PLANNED_PERM } from "./permissions";
 export type NavGroupKey = "general" | "organization" | "hr" | "administration";
 
 export type NavKey =
-  | "dashboard" | "company" | "employees" | "contracts" | "leaves" | "attendance"
+  | "dashboard" | "company" | "organization" | "employees" | "contracts" | "leaves" | "attendance"
   | "payroll" | "workflows" | "users" | "roles" | "audit" | "settings";
 
 export interface NavItem {
@@ -38,13 +39,14 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { key: "dashboard", href: "/dashboard", icon: LayoutDashboard, group: "general", status: "available" },
 
   { key: "company", href: "/company", icon: Building2, group: "organization", permission: PERM.companyRead, status: "available" },
+  { key: "organization", href: "/organization", icon: Network, group: "organization", permission: PERM.departmentRead, status: "available" },
 
-  { key: "employees", href: "/employees", icon: Users, group: "hr", permission: PLANNED_PERM.employees, status: "planned", phase: 2 },
-  { key: "contracts", href: "/contracts", icon: FileText, group: "hr", permission: PLANNED_PERM.contracts, status: "planned", phase: 2 },
-  { key: "leaves", href: "/leaves", icon: CalendarDays, group: "hr", permission: PLANNED_PERM.leaves, status: "planned", phase: 3 },
+  { key: "employees", href: "/employees", icon: Users, group: "hr", permission: PERM.employeeRead, status: "available" },
+  { key: "contracts", href: "/contracts", icon: FileText, group: "hr", permission: PERM.contractRead, status: "available" },
+  { key: "leaves", href: "/leaves", icon: CalendarDays, group: "hr", permission: PERM.leaveRequestCreate, status: "available" },
   { key: "attendance", href: "/attendance", icon: Clock, group: "hr", permission: PLANNED_PERM.attendance, status: "planned", phase: 4 },
   { key: "payroll", href: "/payroll", icon: Wallet, group: "hr", permission: PLANNED_PERM.payroll, status: "planned", phase: 5 },
-  { key: "workflows", href: "/workflows", icon: GitBranch, group: "hr", permission: PLANNED_PERM.workflows, status: "planned", phase: 3 },
+  { key: "workflows", href: "/workflows", icon: GitBranch, group: "hr", permission: PERM.workflowTaskAct, status: "available" },
 
   { key: "users", href: "/users", icon: UserCog, group: "administration", permission: PERM.membershipsRead, status: "available" },
   { key: "roles", href: "/roles", icon: ShieldCheck, group: "administration", permission: PERM.rolesRead, status: "available" },

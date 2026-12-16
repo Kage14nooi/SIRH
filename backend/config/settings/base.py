@@ -29,6 +29,12 @@ INSTALLED_APPS = [
     "apps.localization",
     "apps.payroll",
     "apps.attendance",
+    "apps.organization",
+    "apps.employees",
+    "apps.contracts",
+    "apps.workflows",
+    "apps.leaves",
+    "apps.notifications",
 ]
 
 MIDDLEWARE = [
@@ -115,9 +121,10 @@ LOGIN_LOCK_MINUTES = 15
 # Celery
 CELERY_BROKER_URL = REDIS_URL
 CELERY_TASK_ACKS_LATE = True
-CELERY_TASK_ROUTES = {"apps.core.tasks.*": {"queue": "default"}}
+CELERY_TASK_ROUTES = {"apps.core.tasks.*": {"queue": "default"}, "apps.workflows.tasks.*": {"queue": "default"}}
 CELERY_BEAT_SCHEDULE = {
     "relay-outbox": {"task": "apps.core.tasks.relay_outbox", "schedule": 5.0},
+    "workflows-process-overdue": {"task": "apps.workflows.tasks.process_overdue_tasks", "schedule": 300.0},
 }
 
 SPECTACULAR_SETTINGS = {
@@ -132,6 +139,12 @@ SPECTACULAR_SETTINGS = {
         "AnomalyStatusEnum": "apps.attendance.models.AttendanceAnomaly.STATUS",
         "CorrectionStatusEnum": "apps.attendance.models.AttendanceCorrection.STATUS",
         "CorrectionKindEnum": "apps.attendance.models.AttendanceCorrection.KINDS",
+        "EmployeeStatusEnum": "apps.employees.models.Employee.STATUS",
+        "ContractStatusEnum": "apps.contracts.models.Contract.STATUS",
+        "ContractRuleStatusEnum": "apps.contracts.models.ContractTypeRule.STATUS",
+        "ContractRuleKindEnum": "apps.contracts.models.ContractTypeRule.KINDS",
+        "WorkflowInstanceStatusEnum": "apps.workflows.models.WorkflowInstance.STATUS",
+        "WorkflowTaskStatusEnum": "apps.workflows.models.WorkflowTask.STATUS",
     },
     "SERVE_PERMISSIONS": ["rest_framework.permissions.IsAuthenticated"],
 }

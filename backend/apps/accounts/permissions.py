@@ -27,5 +27,5 @@ def system_roles() -> dict[str, list[str]]:
     complet n'est connu qu'une fois toutes les apps prêtes."""
     return {
         ADMIN_ROLE: permission_registry.all_codes(),
-        EMPLOYEE_ROLE: [],  # accès self-service uniquement (phase 2+)
+        EMPLOYEE_ROLE: permission_registry.employee_codes(),  # self-service : chaque app déclare ses droits « pour soi »
     }

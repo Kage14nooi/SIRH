@@ -1,0 +1,21 @@
+{
+  "notifications": {
+    "title": "Notifications",
+    "open": "Open notifications",
+    "openWithCount": "Open notifications ({count} unread)",
+    "markAllRead": "Mark all as read",
+    "empty": "No notifications.",
+    "requestLeave": "leave",
+    "requestGeneric": "approval",
+    "kinds": {
+      "workflow_task_assigned": "A {request} request is waiting for your decision.",
+      "workflow_approved": "Your {request} request was approved.",
+      "workflow_rejected": "Your {request} request was rejected.",
+      "generic": "New notification.",
+      "workflow_task_reminder": "Reminder: a {request} request is still waiting for your decision.",
+      "workflow_task_escalated": "An overdue {request} request was escalated to you.",
+      "workflow_delegation_created": "An approval delegation concerns you ({from} → {to}).",
+      "workflow_delegation_revoked": "An approval delegation concerning you was revoked."
+    }
+  }
+}

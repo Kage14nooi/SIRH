@@ -5,6 +5,812 @@ info:
   description: API SIRH multi-entreprises. Session + CSRF ; en-tête X-Company-Id pour
     choisir l'entreprise active.
 paths:
+  /api/v1/attendance/anomalies/:
+    get:
+      operationId: attendance_anomalies_list
+      parameters:
+      - in: query
+        name: device
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: employee_ref
+        schema:
+          type: integer
+      - in: query
+        name: kind
+        schema:
+          type: string
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAnomalyList'
+          description: ''
+  /api/v1/attendance/anomalies/{public_id}/resolve/:
+    post:
+      operationId: attendance_anomalies_resolve_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnomalyResolve'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnomalyResolve'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnomalyResolve'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Anomaly'
+          description: ''
+  /api/v1/attendance/connectors/:
+    get:
+      operationId: attendance_connectors_list
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Connector'
+          description: ''
+  /api/v1/attendance/consents/:
+    get:
+      operationId: attendance_consents_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedConsentList'
+          description: ''
+    post:
+      operationId: attendance_consents_create
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ConsentCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ConsentCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consent'
+          description: ''
+  /api/v1/attendance/consents/{consent_id}/withdraw/:
+    post:
+      operationId: attendance_consents_withdraw_create
+      parameters:
+      - in: path
+        name: consent_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Consent'
+          description: ''
+  /api/v1/attendance/corrections/:
+    get:
+      operationId: attendance_corrections_list
+      parameters:
+      - in: query
+        name: employee_ref
+        schema:
+          type: integer
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCorrectionList'
+          description: ''
+    post:
+      operationId: attendance_corrections_create
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CorrectionCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CorrectionCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CorrectionCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Correction'
+          description: ''
+  /api/v1/attendance/corrections/{public_id}/approve/:
+    post:
+      operationId: attendance_corrections_approve_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Decision'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Correction'
+          description: ''
+  /api/v1/attendance/corrections/{public_id}/reject/:
+    post:
+      operationId: attendance_corrections_reject_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Decision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Decision'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Correction'
+          description: ''
+  /api/v1/attendance/devices/:
+    get:
+      operationId: attendance_devices_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeviceList'
+          description: ''
+    post:
+      operationId: attendance_devices_create
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeviceCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeviceCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceWithSecret'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/:
+    get:
+      operationId: attendance_devices_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+    patch:
+      operationId: attendance_devices_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDeviceUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/activate/:
+    post:
+      operationId: attendance_devices_activate_create
+      description: activate | disable | retire.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/disable/:
+    post:
+      operationId: attendance_devices_disable_create
+      description: activate | disable | retire.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/mappings/:
+    get:
+      operationId: attendance_devices_mappings_list
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Mapping'
+          description: ''
+    post:
+      operationId: attendance_devices_mappings_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MappingCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/MappingCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/MappingCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Mapping'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/mappings/{mapping_id}/:
+    delete:
+      operationId: attendance_devices_mappings_destroy
+      parameters:
+      - in: path
+        name: mapping_id
+        schema:
+          type: integer
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/attendance/devices/{public_id}/retire/:
+    post:
+      operationId: attendance_devices_retire_create
+      description: activate | disable | retire.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/rotate-secret/:
+    post:
+      operationId: attendance_devices_rotate_secret_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceWithSecret'
+          description: ''
+  /api/v1/attendance/devices/{public_id}/sync/:
+    post:
+      operationId: attendance_devices_sync_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncResult'
+          description: ''
+  /api/v1/attendance/events/:
+    get:
+      operationId: attendance_events_list
+      parameters:
+      - in: query
+        name: date_from
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: date_to
+        schema:
+          type: string
+          format: date-time
+      - in: query
+        name: device
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: employee_ref
+        schema:
+          type: integer
+      - in: query
+        name: include_voided
+        schema:
+          type: boolean
+        description: Inclure les pointages annulés
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: source
+        schema:
+          type: string
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEventList'
+          description: ''
+  /api/v1/attendance/ingest/:
+    post:
+      operationId: attendance_ingest_create
+      parameters:
+      - in: header
+        name: X-Device-Id
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-Nonce
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-Signature
+        schema:
+          type: string
+        required: true
+      - in: header
+        name: X-Timestamp
+        schema:
+          type: string
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestResult'
+          description: ''
+  /api/v1/attendance/policies/{establishment_id}/:
+    get:
+      operationId: attendance_policies_retrieve
+      parameters:
+      - in: path
+        name: establishment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+          description: ''
+    put:
+      operationId: attendance_policies_update
+      parameters:
+      - in: path
+        name: establishment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - attendance
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Policy'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Policy'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Policy'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+          description: ''
+  /api/v1/attendance/presence/:
+    get:
+      operationId: attendance_presence_list
+      parameters:
+      - in: query
+        name: date_from
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: date_to
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: employee_ref
+        schema:
+          type: integer
+      - in: query
+        name: is_complete
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - attendance
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPresenceList'
+          description: ''
   /api/v1/audit/:
     get:
       operationId: audit_list
@@ -396,6 +1202,934 @@ paths:
               schema:
                 $ref: '#/components/schemas/Company'
           description: ''
+  /api/v1/contract-types/:
+    get:
+      operationId: contract_types_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - contract-types
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedContractTypeList'
+          description: ''
+    post:
+      operationId: contract_types_create
+      tags:
+      - contract-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContractTypeCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ContractTypeCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ContractTypeCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractType'
+          description: ''
+  /api/v1/contract-types/{public_id}/:
+    patch:
+      operationId: contract_types_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contract-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedContractTypeUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedContractTypeUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedContractTypeUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContractType'
+          description: ''
+  /api/v1/contract-types/{public_id}/rules/:
+    get:
+      operationId: contract_types_rules_list
+      description: 'Règles d''un type : saisies par l''entreprise AVEC leur source
+        ; seules les règles `sourced`/`validated` s''appliquent.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contract-types
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rule'
+          description: ''
+    put:
+      operationId: contract_types_rules_update
+      description: 'Règles d''un type : saisies par l''entreprise AVEC leur source
+        ; seules les règles `sourced`/`validated` s''appliquent.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contract-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/RuleWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/RuleWrite'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+          description: ''
+    delete:
+      operationId: contract_types_rules_destroy
+      description: 'Règles d''un type : saisies par l''entreprise AVEC leur source
+        ; seules les règles `sourced`/`validated` s''appliquent.'
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contract-types
+      security:
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/contracts/:
+    get:
+      operationId: contracts_list
+      parameters:
+      - in: query
+        name: active_on
+        schema:
+          type: string
+          format: date
+        description: En vigueur à cette date
+      - in: query
+        name: contract_type
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: employee
+        schema:
+          type: string
+          format: uuid
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedContractList'
+          description: ''
+    post:
+      operationId: contracts_create
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContractCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ContractCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ContractCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/:
+    get:
+      operationId: contracts_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+    patch:
+      operationId: contracts_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedContractUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedContractUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedContractUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/activate/:
+    post:
+      operationId: contracts_activate_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/amendments/:
+    get:
+      operationId: contracts_amendments_list
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Amendment'
+          description: ''
+  /api/v1/contracts/{public_id}/cancel/:
+    post:
+      operationId: contracts_cancel_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Cancel'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Cancel'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Cancel'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/extend/:
+    post:
+      operationId: contracts_extend_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Extend'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Extend'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Extend'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/resume/:
+    post:
+      operationId: contracts_resume_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/salaries/:
+    get:
+      operationId: contracts_salaries_list
+      description: 'Rémunération : droit propre et sensible, en plus du périmètre
+        de lecture du contrat.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Salary'
+          description: ''
+    post:
+      operationId: contracts_salaries_create
+      description: 'Rémunération : droit propre et sensible, en plus du périmètre
+        de lecture du contrat.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SalaryWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SalaryWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SalaryWrite'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Salary'
+          description: ''
+  /api/v1/contracts/{public_id}/suspend/:
+    post:
+      operationId: contracts_suspend_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/contracts/{public_id}/terminate/:
+    post:
+      operationId: contracts_terminate_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - contracts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Terminate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Terminate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Terminate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contract'
+          description: ''
+  /api/v1/employees/:
+    get:
+      operationId: employees_list
+      parameters:
+      - in: query
+        name: department
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: establishment
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: manager
+        schema:
+          type: string
+          format: uuid
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+        description: Matricule, nom ou courriel
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedEmployeeListList'
+          description: ''
+    post:
+      operationId: employees_create
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmployeeCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/:
+    get:
+      operationId: employees_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+    patch:
+      operationId: employees_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEmployeeUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/activate/:
+    post:
+      operationId: employees_activate_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/assignments/:
+    get:
+      operationId: employees_assignments_list
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Assignment'
+          description: ''
+    post:
+      operationId: employees_assignments_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Assign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Assign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Assign'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignment'
+          description: ''
+  /api/v1/employees/{public_id}/exit/:
+    post:
+      operationId: employees_exit_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Exit'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Exit'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Exit'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/hire/:
+    post:
+      operationId: employees_hire_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Hire'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Hire'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Hire'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/link-user/:
+    post:
+      operationId: employees_link_user_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LinkUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LinkUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LinkUser'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
+  /api/v1/employees/{public_id}/sensitive/:
+    get:
+      operationId: employees_sensitive_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SensitiveRead'
+          description: ''
+    put:
+      operationId: employees_sensitive_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SensitiveWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SensitiveWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SensitiveWrite'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SensitiveRead'
+          description: ''
+  /api/v1/employees/{public_id}/suspend/:
+    post:
+      operationId: employees_suspend_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - employees
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeDetail'
+          description: ''
   /api/v1/establishments/:
     get:
       operationId: establishments_list
@@ -488,6 +2222,282 @@ paths:
               schema:
                 $ref: '#/components/schemas/Establishment'
           description: ''
+  /api/v1/leave-types/:
+    get:
+      operationId: leave_types_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - leave-types
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLeaveTypeList'
+          description: ''
+    post:
+      operationId: leave_types_create
+      tags:
+      - leave-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeaveTypeCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveType'
+          description: ''
+  /api/v1/leave-types/{public_id}/:
+    patch:
+      operationId: leave_types_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leave-types
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLeaveTypeUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLeaveTypeUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLeaveTypeUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveType'
+          description: ''
+  /api/v1/leaves/balances/:
+    get:
+      operationId: leaves_balances_list
+      parameters:
+      - in: query
+        name: employee
+        schema:
+          type: string
+      tags:
+      - leaves
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Balance'
+          description: ''
+  /api/v1/leaves/balances/adjust/:
+    post:
+      operationId: leaves_balances_adjust_create
+      tags:
+      - leaves
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BalanceAdjust'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BalanceAdjust'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BalanceAdjust'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Balance'
+          description: ''
+  /api/v1/leaves/balances/mine/:
+    get:
+      operationId: leaves_balances_mine_list
+      tags:
+      - leaves
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Balance'
+          description: ''
+  /api/v1/leaves/requests/:
+    get:
+      operationId: leaves_requests_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - leaves
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLeaveRequestList'
+          description: ''
+    post:
+      operationId: leaves_requests_create
+      tags:
+      - leaves
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeaveRequestCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LeaveRequestCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LeaveRequestCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+          description: ''
+  /api/v1/leaves/requests/{public_id}/cancel/:
+    post:
+      operationId: leaves_requests_cancel_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - leaves
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaveRequest'
+          description: ''
+  /api/v1/leaves/requests/mine/:
+    get:
+      operationId: leaves_requests_mine_list
+      description: 'Mes demandes : self-service, sans lecture à périmètre.'
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+      tags:
+      - leaves
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLeaveRequestList'
+          description: ''
   /api/v1/me/:
     get:
       operationId: me_retrieve
@@ -576,6 +2586,338 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Membership'
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: unread
+        schema:
+          type: string
+      tags:
+      - notifications
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/notifications/{public_id}/read/:
+    post:
+      operationId: notifications_read_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - notifications
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/read-all/:
+    post:
+      operationId: notifications_read_all_create
+      tags:
+      - notifications
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/notifications/unread-count/:
+    get:
+      operationId: notifications_unread_count_retrieve
+      tags:
+      - notifications
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnreadCount'
+          description: ''
+  /api/v1/organization/departments/:
+    get:
+      operationId: organization_departments_list
+      parameters:
+      - in: query
+        name: establishment
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: parent
+        schema:
+          type: string
+          format: uuid
+      - in: query
+        name: search
+        schema:
+          type: string
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDepartmentList'
+          description: ''
+    post:
+      operationId: organization_departments_create
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DepartmentCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DepartmentCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DepartmentCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+  /api/v1/organization/departments/{public_id}/:
+    get:
+      operationId: organization_departments_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+    patch:
+      operationId: organization_departments_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDepartmentUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDepartmentUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDepartmentUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Department'
+          description: ''
+  /api/v1/organization/positions/:
+    get:
+      operationId: organization_positions_list
+      parameters:
+      - in: query
+        name: is_active
+        schema:
+          type: boolean
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      - in: query
+        name: search
+        schema:
+          type: string
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPositionList'
+          description: ''
+    post:
+      operationId: organization_positions_create
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PositionCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PositionCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PositionCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Position'
+          description: ''
+  /api/v1/organization/positions/{public_id}/:
+    get:
+      operationId: organization_positions_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organization
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Position'
+          description: ''
+    patch:
+      operationId: organization_positions_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - organization
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPositionUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedPositionUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedPositionUpdate'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Position'
           description: ''
   /api/v1/payroll/payslips/{public_id}/:
     get:
@@ -1246,6 +3588,323 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/workflows/definitions/:
+    get:
+      operationId: workflows_definitions_list
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDefinitionList'
+          description: ''
+    post:
+      operationId: workflows_definitions_create
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DefinitionWrite'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DefinitionWrite'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DefinitionWrite'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Definition'
+          description: ''
+  /api/v1/workflows/definitions/{public_id}/:
+    get:
+      operationId: workflows_definitions_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Definition'
+          description: ''
+  /api/v1/workflows/delegations/:
+    get:
+      operationId: workflows_delegations_list
+      description: 'Mes délégations : données (`direction=given`) et reçues (`received`).
+        Création : toujours pour MOI.'
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDelegationList'
+          description: ''
+    post:
+      operationId: workflows_delegations_create
+      description: 'Mes délégations : données (`direction=given`) et reçues (`received`).
+        Création : toujours pour MOI.'
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DelegationCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DelegationCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DelegationCreate'
+        required: true
+      security:
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delegation'
+          description: ''
+  /api/v1/workflows/delegations/{public_id}/revoke/:
+    post:
+      operationId: workflows_delegations_revoke_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Delegation'
+          description: ''
+  /api/v1/workflows/instances/:
+    get:
+      operationId: workflows_instances_list
+      description: Toutes les demandes (droit `instance.read`) ou seulement les siennes
+        et celles à traiter.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedInstanceList'
+          description: ''
+  /api/v1/workflows/instances/{public_id}/cancel/:
+    post:
+      operationId: workflows_instances_cancel_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Instance'
+          description: ''
+  /api/v1/workflows/tasks/:
+    get:
+      operationId: workflows_tasks_list
+      description: Mes tâches, plus celles de mes délégants pendant la période de
+        délégation.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Quel champ utiliser pour classer les résultats.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un numéro de page de l'ensemble des résultats.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Nombre de résultats à retourner par page.
+        schema:
+          type: integer
+      tags:
+      - workflows
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTaskList'
+          description: ''
+  /api/v1/workflows/tasks/{public_id}/approve/:
+    post:
+      operationId: workflows_tasks_approve_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskDecision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TaskDecision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TaskDecision'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Instance'
+          description: ''
+  /api/v1/workflows/tasks/{public_id}/reject/:
+    post:
+      operationId: workflows_tasks_reject_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - workflows
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskDecision'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TaskDecision'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TaskDecision'
+      security:
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Instance'
+          description: ''
 components:
   schemas:
     Ack:
@@ -1255,6 +3914,189 @@ components:
           type: boolean
       required:
       - ok
+    Amendment:
+      type: object
+      properties:
+        kind:
+          type: string
+          readOnly: true
+        previous_end_date:
+          type: string
+          format: date
+          readOnly: true
+        new_end_date:
+          type: string
+          format: date
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - kind
+      - new_end_date
+      - previous_end_date
+      - reason
+    Anomaly:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          type: string
+          readOnly: true
+        severity:
+          allOf:
+          - $ref: '#/components/schemas/SeverityEnum'
+          readOnly: true
+        device:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        employee_ref:
+          type: integer
+          readOnly: true
+          nullable: true
+        work_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        details:
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/AnomalyStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        resolution_note:
+          type: string
+          readOnly: true
+      required:
+      - created_at
+      - details
+      - device
+      - employee_ref
+      - id
+      - kind
+      - resolution_note
+      - resolved_at
+      - severity
+      - status
+      - work_date
+    AnomalyResolve:
+      type: object
+      properties:
+        status:
+          $ref: '#/components/schemas/AnomalyResolveStatusEnum'
+        note:
+          type: string
+          maxLength: 500
+      required:
+      - note
+      - status
+    AnomalyResolveStatusEnum:
+      enum:
+      - resolved
+      - ignored
+      type: string
+      description: |-
+        * `resolved` - resolved
+        * `ignored` - ignored
+    AnomalyStatusEnum:
+      enum:
+      - open
+      - resolved
+      - ignored
+      type: string
+      description: |-
+        * `open` - open
+        * `resolved` - resolved
+        * `ignored` - ignored
+    ApproverKindEnum:
+      enum:
+      - user
+      - role
+      - manager
+      type: string
+      description: |-
+        * `user` - user
+        * `role` - role
+        * `manager` - manager
+    Assign:
+      type: object
+      properties:
+        establishment:
+          type: string
+          format: uuid
+        department:
+          type: string
+          format: uuid
+        position:
+          type: string
+          format: uuid
+        manager:
+          type: string
+          format: uuid
+          nullable: true
+        valid_from:
+          type: string
+          format: date
+      required:
+      - department
+      - establishment
+      - position
+      - valid_from
+    Assignment:
+      type: object
+      properties:
+        establishment:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        department:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        position:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        manager:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        valid_from:
+          type: string
+          format: date
+          readOnly: true
+        valid_to:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+      required:
+      - department
+      - establishment
+      - manager
+      - position
+      - valid_from
+      - valid_to
     AuditLog:
       type: object
       properties:
@@ -1300,6 +4142,69 @@ components:
       - occurred_at
       - request_id
       - user_id
+    Balance:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        leave_type:
+          type: string
+          format: uuid
+        leave_type_code:
+          type: string
+        balance:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        pending:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+        available:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,6}(?:\.\d{0,2})?$
+      required:
+      - available
+      - balance
+      - employee
+      - leave_type
+      - leave_type_code
+      - pending
+    BalanceAdjust:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        leave_type:
+          type: string
+          format: uuid
+        days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,5}(?:\.\d{0,2})?$
+        reason:
+          type: string
+          maxLength: 255
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/BalanceAdjustKindEnum'
+          default: credit
+      required:
+      - days
+      - employee
+      - leave_type
+      - reason
+    BalanceAdjustKindEnum:
+      enum:
+      - credit
+      - adjustment
+      type: string
+      description: |-
+        * `credit` - credit
+        * `adjustment` - adjustment
     Calculation:
       type: object
       properties:
@@ -1365,6 +4270,14 @@ components:
       - rules_checksum
       - totals
       - trace
+    Cancel:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - reason
     Code:
       type: object
       properties:
@@ -1427,6 +4340,431 @@ components:
         * `active` - active
         * `suspended` - suspended
         * `archived` - archived
+    Condition:
+      type: object
+      properties:
+        field:
+          type: string
+          maxLength: 60
+        op:
+          $ref: '#/components/schemas/OpEnum'
+        value: {}
+      required:
+      - field
+      - op
+      - value
+    ConditionRead:
+      type: object
+      description: Forme d'une condition en lecture (le champ JSON du modèle serait
+        typé « inconnu » dans le schéma).
+      properties:
+        field:
+          type: string
+          readOnly: true
+        op:
+          allOf:
+          - $ref: '#/components/schemas/OpEnum'
+          readOnly: true
+        value:
+          readOnly: true
+      required:
+      - field
+      - op
+      - value
+    Connector:
+      type: object
+      properties:
+        vendor:
+          type: string
+        label:
+          type: string
+        models:
+          type: array
+          items:
+            type: string
+        supports_push:
+          type: boolean
+        supports_pull:
+          type: boolean
+        config_keys:
+          type: array
+          items:
+            type: string
+      required:
+      - config_keys
+      - label
+      - models
+      - supports_pull
+      - supports_push
+      - vendor
+    Consent:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        employee_ref:
+          type: integer
+          readOnly: true
+        method:
+          type: string
+          readOnly: true
+        granted_at:
+          type: string
+          format: date-time
+          readOnly: true
+        withdrawn_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        evidence_ref:
+          type: string
+          readOnly: true
+      required:
+      - employee_ref
+      - evidence_ref
+      - granted_at
+      - id
+      - method
+      - withdrawn_at
+    ConsentCreate:
+      type: object
+      properties:
+        employee_ref:
+          type: integer
+          minimum: 1
+        method:
+          $ref: '#/components/schemas/MethodEnum'
+        evidence_ref:
+          type: string
+          maxLength: 255
+        granted_at:
+          type: string
+          format: date-time
+      required:
+      - employee_ref
+      - evidence_ref
+      - method
+    Contract:
+      type: object
+      description: Conditions du contrat SANS rémunération (droit distinct, sensible).
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        establishment:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        position:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        contract_type:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+          readOnly: true
+        end_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        trial_end_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        working_time_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,4})?$
+          readOnly: true
+        currency_code:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ContractStatusEnum'
+          readOnly: true
+        termination_reason:
+          type: string
+          readOnly: true
+          nullable: true
+        version:
+          type: integer
+          readOnly: true
+      required:
+      - contract_type
+      - currency_code
+      - employee
+      - end_date
+      - establishment
+      - id
+      - position
+      - start_date
+      - status
+      - termination_reason
+      - trial_end_date
+      - version
+      - working_time_rate
+    ContractCreate:
+      type: object
+      properties:
+        employee:
+          type: string
+          format: uuid
+        establishment:
+          type: string
+          format: uuid
+        contract_type:
+          type: string
+          format: uuid
+        position:
+          type: string
+          format: uuid
+          nullable: true
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        trial_end_date:
+          type: string
+          format: date
+          nullable: true
+        working_time_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,4})?$
+        currency_code:
+          type: string
+          pattern: ^[A-Z]{3}$
+      required:
+      - contract_type
+      - employee
+      - establishment
+      - start_date
+    ContractRuleKindEnum:
+      enum:
+      - max_duration_months
+      - max_renewals
+      - trial_max_days
+      - notice_days
+      type: string
+      description: |-
+        * `max_duration_months` - max_duration_months
+        * `max_renewals` - max_renewals
+        * `trial_max_days` - trial_max_days
+        * `notice_days` - notice_days
+    ContractRuleStatusEnum:
+      enum:
+      - draft
+      - sourced
+      - validated
+      type: string
+      description: |-
+        * `draft` - draft
+        * `sourced` - sourced
+        * `validated` - validated
+    ContractStatusEnum:
+      enum:
+      - draft
+      - in_validation
+      - active
+      - suspended
+      - terminated
+      type: string
+      description: |-
+        * `draft` - draft
+        * `in_validation` - in_validation
+        * `active` - active
+        * `suspended` - suspended
+        * `terminated` - terminated
+    ContractType:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        label:
+          type: string
+          readOnly: true
+        is_fixed_term:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rule'
+          readOnly: true
+      required:
+      - code
+      - id
+      - is_active
+      - is_fixed_term
+      - label
+      - rules
+    ContractTypeCreate:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+        label:
+          type: string
+          maxLength: 150
+        is_fixed_term:
+          type: boolean
+          default: false
+      required:
+      - code
+      - label
+    Correction:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        establishment:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_ref:
+          type: integer
+          readOnly: true
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/CorrectionKindEnum'
+          readOnly: true
+        target_event_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        direction:
+          type: string
+          readOnly: true
+        reason:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/CorrectionStatusEnum'
+          readOnly: true
+        requested_by_id:
+          type: integer
+          readOnly: true
+        decided_by_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        decision_note:
+          type: string
+          readOnly: true
+        resulting_event_id:
+          type: integer
+          nullable: true
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - decided_at
+      - decided_by_id
+      - decision_note
+      - direction
+      - employee_ref
+      - establishment
+      - id
+      - kind
+      - occurred_at
+      - reason
+      - requested_by_id
+      - resulting_event_id
+      - status
+      - target_event_id
+    CorrectionCreate:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/CorrectionKindEnum'
+        employee_ref:
+          type: integer
+          minimum: 1
+        establishment:
+          type: string
+          format: uuid
+        occurred_at:
+          type: string
+          format: date-time
+        direction:
+          $ref: '#/components/schemas/CorrectionCreateDirectionEnum'
+        target_event:
+          type: integer
+          minimum: 1
+        reason:
+          type: string
+          maxLength: 500
+      required:
+      - kind
+      - reason
+    CorrectionCreateDirectionEnum:
+      enum:
+      - in
+      - out
+      type: string
+      description: |-
+        * `in` - in
+        * `out` - out
+    CorrectionKindEnum:
+      enum:
+      - add_event
+      - void_event
+      type: string
+      description: |-
+        * `add_event` - add_event
+        * `void_event` - void_event
+    CorrectionStatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      type: string
+      description: |-
+        * `pending` - pending
+        * `approved` - approved
+        * `rejected` - rejected
     Csrf:
       type: object
       properties:
@@ -1434,6 +4772,439 @@ components:
           type: string
       required:
       - csrf_token
+    Decision:
+      type: object
+      properties:
+        note:
+          type: string
+          default: ''
+          maxLength: 500
+    Definition:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/Step'
+          readOnly: true
+      required:
+      - code
+      - created_at
+      - id
+      - is_active
+      - label
+      - steps
+      - version
+    DefinitionWrite:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 60
+        label:
+          type: string
+          maxLength: 150
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/StepWrite'
+      required:
+      - code
+      - label
+      - steps
+    Delegation:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        delegator:
+          type: string
+          format: uuid
+          readOnly: true
+        delegator_email:
+          type: string
+          format: email
+          readOnly: true
+        delegate:
+          type: string
+          format: uuid
+          readOnly: true
+        delegate_email:
+          type: string
+          format: email
+          readOnly: true
+        valid_from:
+          type: string
+          format: date
+          readOnly: true
+        valid_to:
+          type: string
+          format: date
+          readOnly: true
+        revoked_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        direction:
+          allOf:
+          - $ref: '#/components/schemas/DelegationDirectionEnum'
+          readOnly: true
+        active:
+          type: boolean
+          readOnly: true
+      required:
+      - active
+      - created_at
+      - delegate
+      - delegate_email
+      - delegator
+      - delegator_email
+      - direction
+      - id
+      - revoked_at
+      - valid_from
+      - valid_to
+    DelegationCreate:
+      type: object
+      description: 'Le délégant est TOUJOURS l''utilisateur connecté : aucun champ
+        ne permet de déléguer pour autrui.'
+      properties:
+        delegate:
+          type: string
+          format: uuid
+        delegate_email:
+          type: string
+          format: email
+        valid_from:
+          type: string
+          format: date
+        valid_to:
+          type: string
+          format: date
+      required:
+      - valid_from
+      - valid_to
+    DelegationDirectionEnum:
+      enum:
+      - given
+      - received
+      type: string
+      description: |-
+        * `given` - given
+        * `received` - received
+    Department:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        establishment:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        parent:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        is_active:
+          type: boolean
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+      required:
+      - code
+      - establishment
+      - id
+      - is_active
+      - name
+      - parent
+      - version
+    DepartmentCreate:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 30
+        name:
+          type: string
+          maxLength: 150
+        establishment:
+          type: string
+          format: uuid
+          nullable: true
+        parent:
+          type: string
+          format: uuid
+          nullable: true
+      required:
+      - code
+      - name
+    Device:
+      type: object
+      description: 'Lecture seule. AUCUN secret : ni le secret de signature, ni les
+        identifiants d''interrogation, jamais.'
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        establishment:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        vendor:
+          type: string
+          readOnly: true
+        model:
+          type: string
+          readOnly: true
+        serial_number:
+          type: string
+          readOnly: true
+        transport:
+          allOf:
+          - $ref: '#/components/schemas/TransportEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/DeviceStatusEnum'
+          readOnly: true
+        timezone:
+          type: string
+          readOnly: true
+        config:
+          readOnly: true
+        firmware_version:
+          type: string
+          readOnly: true
+        last_seen_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_sync_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        consecutive_failures:
+          type: integer
+          readOnly: true
+        last_error:
+          type: string
+          readOnly: true
+        clock_offset_seconds:
+          type: integer
+          readOnly: true
+          nullable: true
+        secret_version:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - clock_offset_seconds
+      - config
+      - consecutive_failures
+      - created_at
+      - establishment
+      - firmware_version
+      - id
+      - last_error
+      - last_seen_at
+      - last_sync_at
+      - model
+      - name
+      - secret_version
+      - serial_number
+      - status
+      - timezone
+      - transport
+      - vendor
+    DeviceCreate:
+      type: object
+      properties:
+        establishment:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 120
+        vendor:
+          type: string
+          maxLength: 40
+        model:
+          type: string
+          default: ''
+          maxLength: 80
+        serial_number:
+          type: string
+          maxLength: 80
+        transport:
+          allOf:
+          - $ref: '#/components/schemas/TransportEnum'
+          default: push
+        timezone:
+          type: string
+          default: ''
+          maxLength: 64
+        config:
+          type: object
+          additionalProperties: {}
+        pull_credential:
+          type: string
+          writeOnly: true
+          maxLength: 500
+      required:
+      - establishment
+      - name
+      - serial_number
+      - vendor
+    DeviceStatusEnum:
+      enum:
+      - pending
+      - active
+      - disabled
+      - retired
+      type: string
+      description: |-
+        * `pending` - pending
+        * `active` - active
+        * `disabled` - disabled
+        * `retired` - retired
+    DeviceWithSecret:
+      type: object
+      description: 'Réponse de création/rotation UNIQUEMENT : le secret n''est montré
+        qu''une fois, puis plus jamais.'
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        establishment:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+        vendor:
+          type: string
+          readOnly: true
+        model:
+          type: string
+          readOnly: true
+        serial_number:
+          type: string
+          readOnly: true
+        transport:
+          allOf:
+          - $ref: '#/components/schemas/TransportEnum'
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/DeviceStatusEnum'
+          readOnly: true
+        timezone:
+          type: string
+          readOnly: true
+        config:
+          readOnly: true
+        firmware_version:
+          type: string
+          readOnly: true
+        last_seen_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_sync_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        consecutive_failures:
+          type: integer
+          readOnly: true
+        last_error:
+          type: string
+          readOnly: true
+        clock_offset_seconds:
+          type: integer
+          readOnly: true
+          nullable: true
+        secret_version:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        secret:
+          type: string
+          readOnly: true
+      required:
+      - clock_offset_seconds
+      - config
+      - consecutive_failures
+      - created_at
+      - establishment
+      - firmware_version
+      - id
+      - last_error
+      - last_seen_at
+      - last_sync_at
+      - model
+      - name
+      - secret
+      - secret_version
+      - serial_number
+      - status
+      - timezone
+      - transport
+      - vendor
     DisableTwoFactor:
       type: object
       properties:
@@ -1500,6 +5271,153 @@ components:
         * `percent_of_base` - percent_of_base
         * `per_hour` - per_hour
         * `per_day` - per_day
+    EmployeeCreate:
+      type: object
+      properties:
+        matricule:
+          type: string
+          maxLength: 30
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        birth_date:
+          type: string
+          format: date
+          nullable: true
+        nationality_country_code:
+          type: string
+          nullable: true
+          pattern: ^[A-Z]{2}$
+        work_email:
+          type: string
+          format: email
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+          maxLength: 40
+        address_line:
+          type: string
+          nullable: true
+          maxLength: 255
+        postal_code:
+          type: string
+          nullable: true
+          maxLength: 20
+        city:
+          type: string
+          nullable: true
+          maxLength: 100
+        country_code:
+          type: string
+          nullable: true
+          pattern: ^[A-Z]{2}$
+      required:
+      - first_name
+      - last_name
+      - matricule
+    EmployeeDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        matricule:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        work_email:
+          type: string
+          format: email
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EmployeeStatusEnum'
+          readOnly: true
+        hire_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        exit_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        assignment:
+          allOf:
+          - $ref: '#/components/schemas/Assignment'
+          nullable: true
+          readOnly: true
+        birth_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        nationality_country_code:
+          type: string
+          readOnly: true
+          nullable: true
+        phone:
+          type: string
+          readOnly: true
+          nullable: true
+        address_line:
+          type: string
+          readOnly: true
+          nullable: true
+        postal_code:
+          type: string
+          readOnly: true
+          nullable: true
+        city:
+          type: string
+          readOnly: true
+          nullable: true
+        country_code:
+          type: string
+          readOnly: true
+          nullable: true
+        exit_reason:
+          type: string
+          readOnly: true
+          nullable: true
+        has_account:
+          type: boolean
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+      required:
+      - address_line
+      - assignment
+      - birth_date
+      - city
+      - country_code
+      - exit_date
+      - exit_reason
+      - first_name
+      - has_account
+      - hire_date
+      - id
+      - last_name
+      - matricule
+      - nationality_country_code
+      - phone
+      - postal_code
+      - status
+      - version
+      - work_email
     EmployeeInput:
       type: object
       description: |-
@@ -1539,6 +5457,70 @@ components:
       - base_salary
       - employee_ref
       - working_days
+    EmployeeList:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        matricule:
+          type: string
+          readOnly: true
+        first_name:
+          type: string
+          readOnly: true
+        last_name:
+          type: string
+          readOnly: true
+        work_email:
+          type: string
+          format: email
+          readOnly: true
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/EmployeeStatusEnum'
+          readOnly: true
+        hire_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        exit_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        assignment:
+          allOf:
+          - $ref: '#/components/schemas/Assignment'
+          nullable: true
+          readOnly: true
+      required:
+      - assignment
+      - exit_date
+      - first_name
+      - hire_date
+      - id
+      - last_name
+      - matricule
+      - status
+      - work_email
+    EmployeeStatusEnum:
+      enum:
+      - candidate
+      - hired
+      - active
+      - suspended
+      - exited
+      type: string
+      description: |-
+        * `candidate` - candidate
+        * `hired` - hired
+        * `active` - active
+        * `suspended` - suspended
+        * `exited` - exited
     Establishment:
       type: object
       properties:
@@ -1585,6 +5567,131 @@ components:
       description: |-
         * `active` - active
         * `closed` - closed
+    Event:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        device:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        establishment:
+          type: string
+          format: uuid
+          readOnly: true
+        terminal_user_id:
+          type: string
+          readOnly: true
+        employee_ref:
+          type: integer
+          readOnly: true
+          nullable: true
+        occurred_at:
+          type: string
+          format: date-time
+          readOnly: true
+        received_at:
+          type: string
+          format: date-time
+          readOnly: true
+        clock_skew_seconds:
+          type: integer
+          readOnly: true
+          nullable: true
+        direction:
+          allOf:
+          - $ref: '#/components/schemas/EventDirectionEnum'
+          readOnly: true
+        verification_method:
+          type: string
+          readOnly: true
+        source:
+          allOf:
+          - $ref: '#/components/schemas/SourceEnum'
+          readOnly: true
+        flags:
+          readOnly: true
+        voided:
+          type: boolean
+          readOnly: true
+      required:
+      - clock_skew_seconds
+      - device
+      - direction
+      - employee_ref
+      - establishment
+      - flags
+      - id
+      - occurred_at
+      - received_at
+      - source
+      - terminal_user_id
+      - verification_method
+      - voided
+    EventDirectionEnum:
+      enum:
+      - in
+      - out
+      - unknown
+      type: string
+      description: |-
+        * `in` - in
+        * `out` - out
+        * `unknown` - unknown
+    Exit:
+      type: object
+      properties:
+        exit_date:
+          type: string
+          format: date
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - exit_date
+    Extend:
+      type: object
+      properties:
+        new_end_date:
+          type: string
+          format: date
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - new_end_date
+      - reason
+    Hire:
+      type: object
+      properties:
+        hire_date:
+          type: string
+          format: date
+      required:
+      - hire_date
+    IngestResult:
+      type: object
+      properties:
+        received:
+          type: integer
+        accepted:
+          type: integer
+        duplicates:
+          type: integer
+        rejected:
+          type: integer
+        server_time:
+          type: string
+          format: date-time
+      required:
+      - accepted
+      - duplicates
+      - received
+      - rejected
+      - server_time
     Inputs:
       type: object
       properties:
@@ -1594,6 +5701,52 @@ components:
             $ref: '#/components/schemas/EmployeeInput'
       required:
       - employees
+    Instance:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+        target_type:
+          type: string
+          readOnly: true
+        target_id:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkflowInstanceStatusEnum'
+          readOnly: true
+        current_position:
+          type: integer
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+      required:
+      - code
+      - completed_at
+      - created_at
+      - current_position
+      - id
+      - status
+      - target_id
+      - target_type
+      - version
     Invite:
       type: object
       properties:
@@ -1619,6 +5772,139 @@ components:
         * `company` - company
         * `subordinates` - subordinates
         * `self` - self
+    LeaveRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        employee:
+          type: string
+          format: uuid
+          readOnly: true
+        employee_matricule:
+          type: string
+          readOnly: true
+        leave_type:
+          type: string
+          format: uuid
+          readOnly: true
+        leave_type_code:
+          type: string
+          readOnly: true
+        start_date:
+          type: string
+          format: date
+          readOnly: true
+        end_date:
+          type: string
+          format: date
+          readOnly: true
+        days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkflowTaskStatusEnum'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - days
+      - employee
+      - employee_matricule
+      - end_date
+      - id
+      - leave_type
+      - leave_type_code
+      - start_date
+      - status
+    LeaveRequestCreate:
+      type: object
+      properties:
+        leave_type:
+          type: string
+          format: uuid
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        days:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+        reason:
+          type: string
+          default: ''
+          maxLength: 255
+      required:
+      - days
+      - end_date
+      - leave_type
+      - start_date
+    LeaveType:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        label:
+          type: string
+          readOnly: true
+        is_paid:
+          type: boolean
+          readOnly: true
+        requires_balance:
+          type: boolean
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+      required:
+      - code
+      - id
+      - is_active
+      - is_paid
+      - label
+      - requires_balance
+    LeaveTypeCreate:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+        label:
+          type: string
+          maxLength: 150
+        is_paid:
+          type: boolean
+          default: true
+        requires_balance:
+          type: boolean
+          default: true
+      required:
+      - code
+      - label
+    LinkUser:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+      required:
+      - email
     Login:
       type: object
       properties:
@@ -1645,6 +5931,36 @@ components:
       required:
       - email
       - id
+    Mapping:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        terminal_user_id:
+          type: string
+          maxLength: 64
+        employee_ref:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+      required:
+      - employee_ref
+      - id
+      - terminal_user_id
+    MappingCreate:
+      type: object
+      properties:
+        terminal_user_id:
+          type: string
+          maxLength: 64
+        employee_ref:
+          type: integer
+          minimum: 1
+      required:
+      - employee_ref
+      - terminal_user_id
     Me:
       type: object
       properties:
@@ -1689,6 +6005,10 @@ components:
           type: string
           format: email
           readOnly: true
+        user_public_id:
+          type: string
+          format: uuid
+          readOnly: true
         role_id:
           type: integer
           readOnly: true
@@ -1710,6 +6030,7 @@ components:
       - scope_type
       - status
       - user_email
+      - user_public_id
     MembershipScopeTypeEnum:
       enum:
       - company
@@ -1746,6 +6067,73 @@ components:
         * `active` - active
         * `suspended` - suspended
         * `revoked` - revoked
+    MethodEnum:
+      enum:
+      - fingerprint
+      - face
+      - palm
+      - iris
+      - voice
+      type: string
+      description: |-
+        * `fingerprint` - fingerprint
+        * `face` - face
+        * `palm` - palm
+        * `iris` - iris
+        * `voice` - voice
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kind:
+          type: string
+          readOnly: true
+        params:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        read_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - kind
+      - params
+      - read_at
+    OnPrivacyViolationEnum:
+      enum:
+      - flag
+      - reject
+      type: string
+      description: |-
+        * `flag` - flag
+        * `reject` - reject
+    OpEnum:
+      enum:
+      - gt
+      - gte
+      - lt
+      - lte
+      - eq
+      - ne
+      type: string
+      description: |-
+        * `gt` - gt
+        * `gte` - gte
+        * `lt` - lt
+        * `lte` - lte
+        * `eq` - eq
+        * `ne` - ne
     Overtime:
       type: object
       properties:
@@ -1759,6 +6147,29 @@ components:
       required:
       - hours
       - tier
+    PaginatedAnomalyList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Anomaly'
     PaginatedAuditLogList:
       type: object
       required:
@@ -1782,6 +6193,213 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AuditLog'
+    PaginatedConsentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Consent'
+    PaginatedContractList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Contract'
+    PaginatedContractTypeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContractType'
+    PaginatedCorrectionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Correction'
+    PaginatedDefinitionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Definition'
+    PaginatedDelegationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Delegation'
+    PaginatedDepartmentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Department'
+    PaginatedDeviceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Device'
+    PaginatedEmployeeListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeList'
     PaginatedEstablishmentList:
       type: object
       required:
@@ -1805,6 +6423,121 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Establishment'
+    PaginatedEventList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Event'
+    PaginatedInstanceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Instance'
+    PaginatedLeaveRequestList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeaveRequest'
+    PaginatedLeaveTypeList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeaveType'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
     PaginatedPayslipList:
       type: object
       required:
@@ -1851,6 +6584,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Period'
+    PaginatedPositionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Position'
+    PaginatedPresenceList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Presence'
     PaginatedRuleSetList:
       type: object
       required:
@@ -1897,6 +6676,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Run'
+    PaginatedTaskList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Task'
     PasswordChange:
       type: object
       properties:
@@ -1930,6 +6732,125 @@ components:
           maxLength: 254
       required:
       - email
+    PatchedContractTypeUpdate:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
+    PatchedContractUpdate:
+      type: object
+      properties:
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+          nullable: true
+        trial_end_date:
+          type: string
+          format: date
+          nullable: true
+        working_time_rate:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,1}(?:\.\d{0,4})?$
+        currency_code:
+          type: string
+          pattern: ^[A-Z]{3}$
+        version:
+          type: integer
+          minimum: 1
+    PatchedDepartmentUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 150
+        establishment:
+          type: string
+          format: uuid
+          nullable: true
+        parent:
+          type: string
+          format: uuid
+          nullable: true
+        is_active:
+          type: boolean
+    PatchedDeviceUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        timezone:
+          type: string
+          maxLength: 64
+        config:
+          type: object
+          additionalProperties: {}
+        firmware_version:
+          type: string
+          maxLength: 40
+        pull_credential:
+          type: string
+          writeOnly: true
+          maxLength: 500
+    PatchedEmployeeUpdate:
+      type: object
+      properties:
+        first_name:
+          type: string
+          maxLength: 100
+        last_name:
+          type: string
+          maxLength: 100
+        birth_date:
+          type: string
+          format: date
+          nullable: true
+        nationality_country_code:
+          type: string
+          nullable: true
+          pattern: ^[A-Z]{2}$
+        work_email:
+          type: string
+          format: email
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+          maxLength: 40
+        address_line:
+          type: string
+          nullable: true
+          maxLength: 255
+        postal_code:
+          type: string
+          nullable: true
+          maxLength: 20
+        city:
+          type: string
+          nullable: true
+          maxLength: 100
+        country_code:
+          type: string
+          nullable: true
+          pattern: ^[A-Z]{2}$
+        version:
+          type: integer
+          minimum: 1
+    PatchedLeaveTypeUpdate:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
     PatchedMembershipUpdate:
       type: object
       properties:
@@ -1937,6 +6858,14 @@ components:
           $ref: '#/components/schemas/MembershipUpdateStatusEnum'
         role_id:
           type: integer
+    PatchedPositionUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 150
+        is_active:
+          type: boolean
     PatchedRoleWrite:
       type: object
       properties:
@@ -2154,6 +7083,20 @@ components:
       description: |-
         * `open` - open
         * `closed` - closed
+    PeriodUnitEnum:
+      enum:
+      - hour
+      - day
+      - week
+      - month
+      - year
+      type: string
+      description: |-
+        * `hour` - hour
+        * `day` - day
+        * `week` - week
+        * `month` - month
+        * `year` - year
     Permission:
       type: object
       properties:
@@ -2170,6 +7113,159 @@ components:
       - code
       - description
       - module
+    Policy:
+      type: object
+      properties:
+        establishment:
+          type: string
+          format: uuid
+          readOnly: true
+        workday_cutoff:
+          type: string
+          format: time
+        min_gap_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        max_shift_hours:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        late_event_hours:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        silent_after_minutes:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        clock_skew_tolerance_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        future_tolerance_seconds:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+        infer_direction:
+          type: boolean
+        biometric_allowed:
+          type: boolean
+        biometric_methods: {}
+        biometric_legal_basis_ref:
+          type: string
+          maxLength: 255
+        biometric_assessment_ref:
+          type: string
+          maxLength: 255
+        biometric_consent_required:
+          type: boolean
+        on_privacy_violation:
+          $ref: '#/components/schemas/OnPrivacyViolationEnum'
+        retention_days:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: 0
+          format: int64
+          nullable: true
+      required:
+      - establishment
+    Position:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          readOnly: true
+        is_active:
+          type: boolean
+          readOnly: true
+        version:
+          type: integer
+          readOnly: true
+      required:
+      - code
+      - id
+      - is_active
+      - title
+      - version
+    PositionCreate:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 30
+        title:
+          type: string
+          maxLength: 150
+      required:
+      - code
+      - title
+    Presence:
+      type: object
+      properties:
+        employee_ref:
+          type: integer
+          readOnly: true
+        work_date:
+          type: string
+          format: date
+          readOnly: true
+        first_in:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_out:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        worked_seconds:
+          type: integer
+          readOnly: true
+        intervals:
+          readOnly: true
+        event_count:
+          type: integer
+          readOnly: true
+        is_complete:
+          type: boolean
+          readOnly: true
+        has_anomaly:
+          type: boolean
+          readOnly: true
+        algorithm_version:
+          type: string
+          readOnly: true
+        computed_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - algorithm_version
+      - computed_at
+      - employee_ref
+      - event_count
+      - first_in
+      - has_anomaly
+      - intervals
+      - is_complete
+      - last_out
+      - work_date
+      - worked_seconds
     RecoveryCodes:
       type: object
       properties:
@@ -2298,6 +7394,32 @@ components:
       description: |-
         * `line` - line
         * `total` - total
+    Rule:
+      type: object
+      properties:
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/ContractRuleKindEnum'
+          readOnly: true
+        value:
+          type: integer
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ContractRuleStatusEnum'
+          readOnly: true
+        source_url:
+          type: string
+          readOnly: true
+        note:
+          type: string
+          readOnly: true
+      required:
+      - kind
+      - note
+      - source_url
+      - status
+      - value
     RuleSet:
       type: object
       properties:
@@ -2366,6 +7488,29 @@ components:
         * `sourced` - sourced
         * `validated` - validated
         * `deprecated` - deprecated
+    RuleWrite:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/ContractRuleKindEnum'
+        value:
+          type: integer
+          minimum: 0
+        status:
+          allOf:
+          - $ref: '#/components/schemas/ContractRuleStatusEnum'
+          default: draft
+        source_url:
+          type: string
+          default: ''
+          maxLength: 500
+        note:
+          type: string
+          default: ''
+          maxLength: 255
+      required:
+      - kind
+      - value
     Run:
       type: object
       properties:
@@ -2467,6 +7612,82 @@ components:
         * `approved` - approved
         * `paid` - paid
         * `closed` - closed
+    Salary:
+      type: object
+      properties:
+        base_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+        period_unit:
+          allOf:
+          - $ref: '#/components/schemas/PeriodUnitEnum'
+          readOnly: true
+        valid_from:
+          type: string
+          format: date
+          readOnly: true
+        valid_to:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        change_reason:
+          type: string
+          readOnly: true
+          nullable: true
+      required:
+      - base_amount
+      - change_reason
+      - period_unit
+      - valid_from
+      - valid_to
+    SalaryWrite:
+      type: object
+      properties:
+        base_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,14}(?:\.\d{0,4})?$
+        period_unit:
+          $ref: '#/components/schemas/PeriodUnitEnum'
+        valid_from:
+          type: string
+          format: date
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - base_amount
+      - period_unit
+      - valid_from
+    SensitiveRead:
+      type: object
+      description: 'Valeurs MASQUÉES uniquement : aucun point d''API ne renvoie une
+        valeur en clair.'
+      properties:
+        national_id:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        iban:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+      required:
+      - iban
+      - national_id
+    SensitiveWrite:
+      type: object
+      properties:
+        national_id:
+          type: string
+          nullable: true
+          maxLength: 40
+        iban:
+          type: string
+          nullable: true
+          maxLength: 40
     Session:
       type: object
       properties:
@@ -2493,6 +7714,205 @@ components:
       - ip_address
       - last_seen_at
       - user_agent
+    SeverityEnum:
+      enum:
+      - info
+      - warning
+      - error
+      type: string
+      description: |-
+        * `info` - info
+        * `warning` - warning
+        * `error` - error
+    SourceEnum:
+      enum:
+      - device
+      - manual
+      type: string
+      description: |-
+        * `device` - device
+        * `manual` - manual
+    Step:
+      type: object
+      properties:
+        position:
+          type: integer
+          readOnly: true
+        label:
+          type: string
+          readOnly: true
+        approver_kind:
+          allOf:
+          - $ref: '#/components/schemas/ApproverKindEnum'
+          readOnly: true
+        approver_user:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        approver_role:
+          type: integer
+          readOnly: true
+          nullable: true
+        condition:
+          allOf:
+          - $ref: '#/components/schemas/ConditionRead'
+          readOnly: true
+          nullable: true
+        remind_after_hours:
+          type: integer
+          readOnly: true
+          nullable: true
+        escalate_after_hours:
+          type: integer
+          readOnly: true
+          nullable: true
+        escalate_role:
+          type: integer
+          readOnly: true
+          nullable: true
+      required:
+      - approver_kind
+      - approver_role
+      - approver_user
+      - condition
+      - escalate_after_hours
+      - escalate_role
+      - label
+      - position
+      - remind_after_hours
+    StepWrite:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 150
+        approver_kind:
+          $ref: '#/components/schemas/ApproverKindEnum'
+        approver_user:
+          type: string
+          format: uuid
+        approver_role:
+          type: integer
+        condition:
+          allOf:
+          - $ref: '#/components/schemas/Condition'
+          nullable: true
+        remind_after_hours:
+          type: integer
+          minimum: 1
+          nullable: true
+        escalate_after_hours:
+          type: integer
+          minimum: 1
+          nullable: true
+        escalate_role:
+          type: integer
+          nullable: true
+      required:
+      - approver_kind
+    SyncResult:
+      type: object
+      properties:
+        synced:
+          type: boolean
+        last_error:
+          type: string
+      required:
+      - last_error
+      - synced
+    Task:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        instance:
+          allOf:
+          - $ref: '#/components/schemas/Instance'
+          readOnly: true
+        step:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WorkflowTaskStatusEnum'
+          readOnly: true
+        comment:
+          type: string
+          readOnly: true
+        decided_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        escalated:
+          type: boolean
+          readOnly: true
+        escalated_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        reminded_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        on_behalf_of:
+          type: string
+          format: uuid
+          readOnly: true
+          nullable: true
+        delegated_from:
+          type: string
+          format: uuid
+          nullable: true
+          readOnly: true
+        summary:
+          type: object
+          additionalProperties:
+            type: string
+          nullable: true
+          readOnly: true
+      required:
+      - comment
+      - created_at
+      - decided_at
+      - delegated_from
+      - escalated
+      - escalated_at
+      - id
+      - instance
+      - on_behalf_of
+      - reminded_at
+      - status
+      - step
+      - summary
+    TaskDecision:
+      type: object
+      properties:
+        comment:
+          type: string
+          default: ''
+          maxLength: 500
+    Terminate:
+      type: object
+      properties:
+        termination_date:
+          type: string
+          format: date
+        reason:
+          type: string
+          maxLength: 255
+      required:
+      - reason
+      - termination_date
     TokenPassword:
       type: object
       description: Activation de compte et confirmation de réinitialisation.
@@ -2507,6 +7927,14 @@ components:
       required:
       - password
       - token
+    TransportEnum:
+      enum:
+      - push
+      - pull
+      type: string
+      description: |-
+        * `push` - push
+        * `pull` - pull
     TwoFactorRequired:
       type: object
       properties:
@@ -2524,6 +7952,37 @@ components:
       required:
       - otpauth_uri
       - secret
+    UnreadCount:
+      type: object
+      properties:
+        unread:
+          type: integer
+      required:
+      - unread
+    WorkflowInstanceStatusEnum:
+      enum:
+      - in_progress
+      - approved
+      - rejected
+      - cancelled
+      type: string
+      description: |-
+        * `in_progress` - in_progress
+        * `approved` - approved
+        * `rejected` - rejected
+        * `cancelled` - cancelled
+    WorkflowTaskStatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - pending
+        * `approved` - approved
+        * `rejected` - rejected
+        * `cancelled` - cancelled
   securitySchemes:
     cookieAuth:
       type: apiKey

@@ -22,6 +22,12 @@ ALLOWED = {
     "attendance.engine": set(),
     "attendance.connectors": set(),
     "attendance": {"core", "tenants", "attendance.engine", "attendance.connectors"},
+    "organization": {"core", "tenants"},
+    "employees": {"core", "tenants", "accounts", "organization"},
+    "contracts": {"core", "tenants", "accounts", "organization", "employees"},
+    "workflows": {"core", "tenants", "accounts", "employees"},
+    "leaves": {"core", "tenants", "accounts", "employees", "workflows"},
+    "notifications": {"core", "tenants", "accounts"},
 }
 
 

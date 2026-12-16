@@ -6,9 +6,10 @@ Une permission « sensible » (paie, gestion des accès, audit, pointage…) peu
 """
 _entries: dict[str, list[tuple[str, str]]] = {}
 _sensitive: dict[str, frozenset[str]] = {}
+_employee: dict[str, frozenset[str]] = {}
 
 
-def register(app_label: str, entries, *, sensitive=()) -> None:
+def register(app_label: str, entries, *, sensitive=(), employee=()) -> None:
     entries = list(entries)
     codes = {code for code, _ in entries}
     unknown = set(sensitive) - codes
@@ -20,8 +21,13 @@ def register(app_label: str, entries, *, sensitive=()) -> None:
             raise ValueError(f"permission {code} déjà déclarée par {owner}")
         if code.split(".")[0] != app_label:  # le préfixe d'un code est le module qui le possède
             raise ValueError(f"{code} doit commencer par « {app_label}. »")
+    # Permissions « pour soi » du rôle système Employé : jamais sensibles, jamais une lecture élargie.
+    bad = (set(employee) - codes) | (set(employee) & set(sensitive))
+    if bad:
+        raise ValueError(f"{app_label}: permissions Employé invalides : {sorted(bad)}")
     _entries[app_label] = entries
     _sensitive[app_label] = frozenset(sensitive)
+    _employee[app_label] = frozenset(employee)
 
 
 def catalog() -> list[tuple[str, str]]:
@@ -34,3 +40,7 @@ def all_codes() -> list[str]:
 
 def sensitive_codes() -> frozenset[str]:
     return frozenset().union(*_sensitive.values()) if _sensitive else frozenset()
+
+
+def employee_codes() -> list[str]:
+    return sorted(frozenset().union(*_employee.values())) if _employee else []

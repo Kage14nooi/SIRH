@@ -1,10 +1,10 @@
 from django.conf import settings
-from rest_framework.permissions import BasePermission
+from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 from apps.core import permission_registry
 from apps.core.tenant_context import require_tenant_id
 
-from . import permission_service
+from . import permission_service, selectors
 
 
 class RequirePermission(BasePermission):
@@ -31,7 +31,14 @@ class RequirePermission(BasePermission):
             return False
         company_id = require_tenant_id()  # sans tenant : 400 tenant.required
         if not permission_service.has_permission(request.user, company_id, required):
-            return False
+            # Lecture à périmètre : un accès limité (établissement, département, subordonnés, soi-même) suffit pour
+            # ENTRER ; c'est le selector de la vue qui restreint les lignes visibles. Jamais pour une écriture.
+            if not (
+                getattr(view, "scoped_read", False)
+                and request.method in SAFE_METHODS
+                and selectors.membership_scopes(request.user, company_id, required)
+            ):
+                return False
         if (
             settings.ENFORCE_2FA_FOR_SENSITIVE
             and required in permission_registry.sensitive_codes()

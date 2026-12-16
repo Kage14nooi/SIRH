@@ -26,12 +26,12 @@ test("administrateur : tableau de bord et navigation complète", async ({ page }
   await login(page, ADMIN);
   await expect(page.getByRole("heading", { name: /Bonjour Aina/ })).toBeVisible();
   const nav = page.getByRole("navigation", { name: "Navigation principale" });
-  for (const label of ["Tableau de bord", "Entreprise", "Utilisateurs", "Rôles et permissions", "Journal d'audit", "Paramètres"]) {
+  for (const label of ["Tableau de bord", "Entreprise", "Organisation", "Employés", "Contrats", "Utilisateurs", "Rôles et permissions", "Journal d'audit", "Paramètres"]) {
     await expect(nav.getByRole("link", { name: label })).toBeVisible();
   }
-  // Modules dont le serveur n'existe pas encore : absents. La paie a un backend (l'admin en détient les permissions) mais
+  // Organisation, employés et contrats ont leur interface (phase 2). Modules sans serveur (congés, workflows) : absents. La paie a un backend (l'admin en détient les permissions) mais
   // pas encore d'interface : elle apparaît avec une page d'attente honnête, jamais avec de fausses données.
-  for (const absent of ["Employés", "Contrats", "Congés", "Présences", "Workflows"]) {
+  for (const absent of ["Congés", "Workflows"]) {
     await expect(nav.getByRole("link", { name: absent })).toHaveCount(0);
   }
   await nav.getByRole("link", { name: "Paie" }).click();

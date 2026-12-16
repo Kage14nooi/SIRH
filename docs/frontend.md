@@ -50,3 +50,10 @@ Tests e2e (Playwright, pile complète démarrée) : voir `frontend/e2e/`.
 - Pas de CSP stricte ; pas de liste des sessions actives (non exposée par le backend).
 - Le choix du périmètre « établissement / département » à l'invitation attend le module Organisation (phase 2).
 - Pas encore de tests de non-régression visuelle ; accessibilité vérifiée par conception (labels, `aria-*`, focus visible, `prefers-reduced-motion`) mais pas par un audit outillé.
+
+## Phase 3 : congés, approbations, notifications
+- **Congés** (`/leaves`) : mes soldes et mes demandes (routes « mine », droit `leaves.request.create` seul), nouvelle demande, annulation. `/leaves/team` (lecture à périmètre), `/leaves/balances` (crédit/correction avec motif, droit `leaves.balance.manage`), `/leaves/types` (catalogue). Les jours décomptés sont saisis : aucun calendrier légal n'est codé.
+- **Approbations** (`/workflows`) : tâches à traiter ou historique (approuver/rejeter avec commentaire, résumé fourni par le module métier, badges escaladée/déléguée), délégations personnelles, suivi des demandes. `/workflows/definitions` : liste et création de circuits (étapes responsable/rôle/personne, condition « au-delà de N jours », rappel et escalade en heures).
+- **Cloche** (barre du haut) : voir `docs/phase3-notifications.md`.
+- Les droits affichés ne sont qu'un confort : le backend refuse toute action non autorisée. Les types de `domain.ts` sont vérifiés contre le schéma par `contract.check.ts`.
+- Régénération du schéma : `python manage.py spectacular --settings=config.settings.test --fail-on-warn --file schema.yml` puis `npm run api:types`.
